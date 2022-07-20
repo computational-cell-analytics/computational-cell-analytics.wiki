@@ -6,34 +6,33 @@ This repository is public, so don't use the wiki to share anything confidential 
 
 ## Organization
 
-TODO: page about group organization.
+- TODO: page about group organization.
 
 ## Fundamentals
 
-TODO: classical computer vision
-TODO: machine learning & deep learning
-TODO: microscopy techniques & background
-TODO: image analysis for microscopy
+- [Classical Computer Vision](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision)
+- TODO: machine learning & deep learning
+- TODO: microscopy techniques & background
+- TODO: image analysis for microscopy
 
 Some links to later go in these pages:
 https://sites.google.com/view/cvpr-2022-beyond-cnn
 https://cytosmart.com/resources/label-free-imaging
-
 Books:
 https://www.amazon.com/Essential-Math-Data-Science-Fundamental-dp-1098102932/dp/1098102932/
 
 ## Infrastructure
 
-TODO: general software & tools (Linux, shell, IDEs, git)
-TODO: python & ML specific tools & libraries
-TODO: cluster access and other infrastructure in Goe
+- TODO: general software & tools (Linux, shell, IDEs, git)
+- TODO: python & ML specific tools & libraries
+- TODO: cluster access and other infrastructure in Goe
 
 Some links to later go in these pages:
 https://jni.github.io/using-python-for-science/intro-to-environments.html
 
 ## Science
 
-TODO: page(s?) about papers, talk and posters, including links to some examples
+- TODO: page(s?) about papers, talk and posters, including links to some examples
 
 Some links to later go in these pages:
 https://docs.google.com/document/d/1jBGk-u5auVCvI5EMaQnptMWbxHHl3ncIhKgIgEzjylw/edit
