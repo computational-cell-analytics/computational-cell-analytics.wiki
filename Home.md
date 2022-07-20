@@ -1,0 +1,39 @@
+# Computational cell analytics
+
+The wiki contains information and links about the fundamental prior work for our research, software, available computational infrastructure and more useful resources.
+This wiki is intended for all (long and short-term) members of the group and is primarily maintained by @constantinpape. Other group members are welcome to contribute more resources they find useful, please contact me if you want to update or add something.
+This repository is public, so don't use the wiki to share anything confidential like shared credentials. We have Rocket Chat and [a private repository](TODO) for this.
+
+## Organization
+
+TODO: page about group organization.
+
+## Fundamentals
+
+TODO: classical computer vision
+TODO: machine learning & deep learning
+TODO: microscopy techniques & background
+TODO: image analysis for microscopy
+
+Some links to later go in these pages:
+https://sites.google.com/view/cvpr-2022-beyond-cnn
+https://cytosmart.com/resources/label-free-imaging
+
+Books:
+https://www.amazon.com/Essential-Math-Data-Science-Fundamental-dp-1098102932/dp/1098102932/
+
+## Infrastructure
+
+TODO: general software & tools (Linux, shell, IDEs, git)
+TODO: python & ML specific tools & libraries
+TODO: cluster access and other infrastructure in Goe
+
+Some links to later go in these pages:
+https://jni.github.io/using-python-for-science/intro-to-environments.html
+
+## Science
+
+TODO: page(s?) about papers, talk and posters, including links to some examples
+
+Some links to later go in these pages:
+https://docs.google.com/document/d/1jBGk-u5auVCvI5EMaQnptMWbxHHl3ncIhKgIgEzjylw/edit
