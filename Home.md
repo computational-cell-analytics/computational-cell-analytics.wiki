@@ -2,7 +2,7 @@
 
 The wiki contains information and links about the fundamental prior work for our research, software, available computational infrastructure and more useful resources.
 This wiki is intended for all (long and short-term) members of the group and is primarily maintained by @constantinpape. Other group members are welcome to contribute more resources they find useful, please contact me if you want to update or add something.
-This repository is public, so don't use the wiki to share anything confidential like shared credentials. We have Rocket Chat and [a private repository](TODO) for this.
+This repository is public, so don't use the wiki to share anything confidential like shared credentials. We have Rocket Chat and [a private repository](https://github.com/computational-cell-analytics/cca-private) for this.
 
 ## Organization
 
