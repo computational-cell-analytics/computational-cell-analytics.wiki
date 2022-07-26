@@ -38,3 +38,5 @@ https://en.wikipedia.org/wiki/Random_forest
 ## Limited, Weak and Self-supervision
 
 ## Transformers for Vision
+
+https://sites.google.com/view/cvpr-2022-beyond-cnn
