@@ -11,8 +11,8 @@ This repository is public, so don't use the wiki to share anything confidential 
 ## Fundamentals
 
 - [Classical Computer Vision](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision)
-- TODO: machine learning & deep learning
-- TODO: microscopy techniques & background
+- [Machine Learning & Deep Learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning)
+- [Biology & Microscopy](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Biology-&-Microscopy)
 - TODO: image analysis for microscopy
 
 Some links to later go in these pages:
