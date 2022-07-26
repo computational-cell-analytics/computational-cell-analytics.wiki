@@ -16,7 +16,7 @@ We want to use computer vision to answer specific questions about images algorit
 - Object detection: find the location of all objects in the image via bounding boxes (i.e. ) 
 - Instance segmentation: assign each pixel in an image the a value corresponding to the *identity* of the object it belongs to. (Semantic segmentation: "Does this pixel belong to a dog?", Instance segmentation: "Does this pixel belong to dog 1, 2, 3, ..., n or background?")
 
-Solving a vision task often involves combining several of the methods listed here, for example filtering, thresholding and connected components to solve an instance segmentation task. And for difficult tasks deep learning approaches are required. 
+Solving a vision task often involves combining several of the methods listed here, for example filtering, thresholding and connected components to solve an instance segmentation task. And for difficult tasks [deep learning approaches](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#deep-learning) are required. 
 
 ## Convolutional Filters
 
