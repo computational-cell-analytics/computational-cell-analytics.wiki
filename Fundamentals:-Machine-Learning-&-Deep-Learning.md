@@ -14,9 +14,24 @@ https://en.wikipedia.org/wiki/Random_forest
 
 ## Convolutional Neural Networks
 
+- [AlexNet]()
+- [ResNet]()
+
 ## Semantic Segmentation
 
+- [Fully Convolutional Network]()
+- [U-Net]()
+- Deep Labs
+- Nvidia hierarchical
+
 ## Instance Segmentation
+
+- Proposal based
+  - [Mask r-cnn]
+- Proposal free
+  - FG + CC
+  - BD + Watershed or graph clustering
+  - Embedding based
 
 ## Transfer Learning & Domain Adaptation
 
