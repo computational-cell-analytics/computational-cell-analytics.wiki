@@ -13,13 +13,9 @@ This repository is public, so don't use the wiki to share anything confidential 
 - [Classical Computer Vision](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision)
 - [Machine Learning & Deep Learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning)
 - [Biology & Microscopy](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Biology-&-Microscopy)
-- TODO: image analysis for microscopy
+- [Image Analysis for Microscopy](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Image-Analysis-for-Microscopy)
 
-Some links to later go in these pages:
-https://sites.google.com/view/cvpr-2022-beyond-cnn
-https://cytosmart.com/resources/label-free-imaging
-Books:
-https://www.amazon.com/Essential-Math-Data-Science-Fundamental-dp-1098102932/dp/1098102932/
+And if you want to refresh your math skills, check out [Essential Math for Data Science](https://www.amazon.com/Essential-Math-Data-Science-Fundamental-dp-1098102932/dp/1098102932/).
 
 ## Infrastructure
 
