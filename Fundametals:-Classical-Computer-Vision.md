@@ -21,6 +21,7 @@ Solving a vision task often involves combining several of the methods listed her
 ## Convolutional Filters
 
 Convolutional filters consist of a `kernel` (a weight matrix). The kernel is applied to the input image as a sliding window and this way can be applied to images of arbitrary size:
+
 <img src="https://miro.medium.com/max/1400/1*Fw-ehcNBR9byHtho-Rxbtw.gif" width=250>
 
 Convolutional filters are finite approximations of a convolution of two functions (image and kernel), hence the name. They can be used to implement image smoothing ([gaussian smoothing](https://homepages.inf.ed.ac.uk/rbf/HIPR2/gsmooth.htm)), edge detectors ([laplacian filter](https://homepages.inf.ed.ac.uk/rbf/HIPR2/log.htm)) and more complex filters used in computer vision.
@@ -36,6 +37,7 @@ Visualizing histograms in python is as easy as [plt.hist](https://matplotlib.org
 ## Morphological Operations
 
 Morphological operations can be applied to binary images (for example obtained by thresholding). They apply a `structure element` to the image, using a sliding window. The output for each pixel is determined by the overlap of binary image and structure element:
+
 <img src="https://www.cs.auckland.ac.nz/courses/compsci773s1c/lectures/ImageProcessing-html/morph-probing.gif" width=250>
 
 Morphological operations can be used to implement `dilation`, `erosion`, `opening`, `closing` or more complex operations. They are available in [skimage.morphology](https://scikit-image.org/docs/stable/api/skimage.morphology.html).
