@@ -8,7 +8,7 @@ The most important machine learning and deep learning concepts are listed below.
 
 # Machine Learning
 
-
+https://en.wikipedia.org/wiki/Random_forest
 
 # Deep Learning (for Computer Vision)
 
@@ -18,6 +18,8 @@ The most important machine learning and deep learning concepts are listed below.
 
 ## Instance Segmentation
 
-## Limited, weak and 
+## Transfer Learning & Domain Adaptation
+
+## Limited, Weak and Self-supervision
 
 ## Transformers for Vision
