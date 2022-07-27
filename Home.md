@@ -6,7 +6,7 @@ This repository is public, so don't use the wiki to share anything confidential 
 
 ## Organization
 
-- TODO: page about group organization.
+- [Group organization](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Group-Organization)
 
 ## Fundamentals
 
