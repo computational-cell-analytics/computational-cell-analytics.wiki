@@ -14,20 +14,20 @@ https://en.wikipedia.org/wiki/Random_forest
 
 ## Convolutional Neural Networks
 
-- [AlexNet]()
-- [ResNet]()
+- [AlexNet](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)
+- [ResNet](https://arxiv.org/abs/1512.03385)
 
 ## Semantic Segmentation
 
-- [Fully Convolutional Network]()
-- [U-Net]()
-- Deep Labs
-- Nvidia hierarchical
+- [Fully Convolutional Network](https://arxiv.org/abs/1411.4038)
+- [U-Net](https://arxiv.org/abs/1505.04597) / [3D U-Net](https://arxiv.org/abs/1606.06650)
+- DeepLab: [Deep Lab v3](https://arxiv.org/abs/1706.05587)
+- [Hierarchical Multi-Scale Attention for Semantic Segmentation](https://arxiv.org/abs/2005.10821)
 
 ## Instance Segmentation
 
 - Proposal based
-  - [Mask r-cnn]
+  - [Mask r-cnn](https://openaccess.thecvf.com/content_iccv_2017/html/He_Mask_R-CNN_ICCV_2017_paper.html)
 - Proposal free
   - FG + CC
   - BD + Watershed or graph clustering
