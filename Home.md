@@ -19,16 +19,13 @@ And if you want to refresh your math skills, check out [Essential Math for Data 
 
 ## Infrastructure
 
-- TODO: general software & tools (Linux, shell, IDEs, git)
-- TODO: python & ML specific tools & libraries
-- TODO: cluster access and other infrastructure in Goe
-
-Some links to later go in these pages:
-https://jni.github.io/using-python-for-science/intro-to-environments.html
+- [Software & Tools](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools)
+- [Python & Libraries](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries)
+- [Computational Infrastructure @ Uni Goe](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Infrastructure-@-Uni-Goe)
 
 ## Science
 
-- TODO: page(s?) about papers, talk and posters, including links to some examples
+- [Presenting Science: Papers, Talks & Posters](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Presenting-Science:-Papers,-Talks-&-Posters)
 
 Some links to later go in these pages:
 https://docs.google.com/document/d/1jBGk-u5auVCvI5EMaQnptMWbxHHl3ncIhKgIgEzjylw/edit
