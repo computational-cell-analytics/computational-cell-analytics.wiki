@@ -26,6 +26,3 @@ And if you want to refresh your math skills, check out [Essential Math for Data 
 ## Science
 
 - [Presenting Science: Papers, Talks & Posters](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Presenting-Science:-Papers,-Talks-&-Posters)
-
-Some links to later go in these pages:
-https://docs.google.com/document/d/1jBGk-u5auVCvI5EMaQnptMWbxHHl3ncIhKgIgEzjylw/edit
