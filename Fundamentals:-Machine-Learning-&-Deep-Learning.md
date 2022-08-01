@@ -65,7 +65,24 @@ In instance segmentation the task is to find the (pixel) masks for all objects i
 
 ## Transfer Learning & Domain Adaptation
 
-## Limited, Weak and Self-supervision
+Creating (manual) annotations for supervised training is time-consuming and expensive; and deep learning needs lots of those for obtaining best results when training in a fully supervised fashion. Consequently not having sufficient data with labels is a very common problem. A very common approach to this problem is `transfer learning`: using a model pre-trained on a large source dataset (with many labels) and then fine-tune it on the target dataset using the available labels.
+What exactly "fine-tuning" means depends on the type of transfer: for example to transfer to a classification task with different classes the last few classification layers would be replaced and then updated (usually while keeping the rest of the network frozen).
+In the case of transferring a classification model to segmentation or object detection the model would be used as "backbone" with several new layers added to solve the new task (which would then be learned in training).
+
+We are mostly interested in the case of `domain adaptation`, which refers to a special transfer learning case where the task is exactly the same, i.e. same task category (e.g. semantic segmentation) and same number of classes (e.g. dog, cat, mouse), but the data distribution changes, for example transferring a model from natural images to drawings. As for the general transfer learning case, the standard approach in domain adaptation is to fine-tune parts of the network. More advanced approaches make, for example, use of pseudo-label training (see next section). For more concrete examples check out [domain adaptation in microscopy](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Image-Analysis-for-Microscopy#domain-adaptation) (what we ultimately care about).
+
+## Semi, Weak and Self-supervision
+
+Transfer learning is a good approach if a similar enough source dataset is available. However, this might not always be the case. Then other methods for training with fewer labeled data may be applicable:
+
+One option is semi-supervised learning, which makes use of both labeled and unlabeled data, usually via a supervised loss function (only applied to labeled data) and an unsupervised loss function (applied only to unlabeled data or to both types of data).
+Broadly, semi-supervised methods can be divided into consistency based methods, e.g. [mean teacher](https://arxiv.org/abs/1703.01780) and pseudo label based methods. The latter use a teacher model trained on the labeled data to predict pseudo-labels for a student model on the unlabeled data. The concept was introduced in [this paper](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.664.3543). Several improvements to this work have been approached, including [using noise augmentations in the pseudo label generation](https://arxiv.org/abs/1911.04252), a method that achieved very good ImageNet classification results.
+A good overview of semi-supervised methods can be found in [this blog](https://lilianweng.github.io/posts/2021-12-05-semi-supervised/).
+
+Another option is weakly-supervised learning
+Omni-DETR, hashtag pretraining
+
+Finally, self-supervised learning
 
 ## Transformers for Vision
 
