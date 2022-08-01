@@ -47,6 +47,13 @@ Very recently, transformer based architectures are also being explored for segme
 
 ## Object detection
 
+Object detection describes the task of identifying individual objects in an image, by finding a bounding box and assigning a class per object. Here, one of the main difficulties is that the number of objects per image is a priori unknown.
+The first widely used deep learning based methods for this task come from the R-CNN family, with the [Faster R-CNN](https://arxiv.org/abs/1506.01497) as the most recent iteration.
+
+More recently, simpler single stage object detectors have gained popularity, for example [Retina Net](https://arxiv.org/abs/1605.06409) or [YOLO](https://www.v7labs.com/blog/yolo-object-detection) (linking to a blog post here because there are so many different versions of YOLO, each with its own paper, that it's hard to keep the overview).
+Even more recently, transformer based architectures have emerged for the object detection task (see last section).
+
+
 ## Instance Segmentation
 
 - Proposal based
