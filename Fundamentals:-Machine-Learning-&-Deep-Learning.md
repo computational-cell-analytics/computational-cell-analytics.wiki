@@ -79,10 +79,15 @@ One option is semi-supervised learning, which makes use of both labeled and unla
 Broadly, semi-supervised methods can be divided into consistency based methods, e.g. [mean teacher](https://arxiv.org/abs/1703.01780) and pseudo label based methods. The latter use a teacher model trained on the labeled data to predict pseudo-labels for a student model on the unlabeled data. The concept was introduced in [this paper](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.664.3543). Several improvements to this work have been approached, including [using noise augmentations in the pseudo label generation](https://arxiv.org/abs/1911.04252), a method that achieved very good ImageNet classification results.
 A good overview of semi-supervised methods can be found in [this blog](https://lilianweng.github.io/posts/2021-12-05-semi-supervised/).
 
-Another option is weakly-supervised learning
-Omni-DETR, hashtag pretraining
+Another option is weakly-supervised learning. Here, the idea is to use a form of labels that is cheaper to obtain to train the model. The type of weak labels that are applicable depends on the task, examples are: 
+- [hashtags (instagram) for image classification](https://arxiv.org/abs/2201.08371)
+- [points, image tags, bounding boxes without class label for object detection](https://arxiv.org/abs/2203.16089)
+- [bounding boxes for instance segmentation](https://arxiv.org/abs/1603.07485)
 
-Finally, self-supervised learning
+The exact approaches also differ considerable depending on the task and type of weak labels.
+
+Finally, self-supervised learning is used to learn a good representation without any labels, using a so-called pretext task that can be formulated without labels and should prompt the model to learn features that are useful for the actual task of interest. The model pretrained with self-supervision is then fine-tuned with a few labels, similar to transfer learning (see previous section).
+TODO: contrastive
 
 ## Transformers for Vision
 
