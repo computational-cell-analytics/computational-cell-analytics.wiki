@@ -10,8 +10,8 @@ This repository is public, so don't use the wiki to share anything confidential 
 
 ## Fundamentals
 
-The basics in computer vision, machine learning as well as recent deep learning methods that are relevant for our research. The first three topics cover general compute vision and machine / deep learning, the two last explain the application domain (microscopy) and go in more detail about relevant methods for image analysis in this domain (building on the computer vision and deep learning approaches).
-These topics give a broad but shallow overview, but provide links to the most relevant publications and other resources to further study any of the topics that are discussed.
+The basics in computer vision, machine learning as well as recent deep learning methods that are relevant for our research. The first three topics cover general computer vision and machine / deep learning, the two last explain the application domain (microscopy) and go into more detail about relevant methods for image analysis in this domain (building on computer vision and deep learning approaches).
+The wiki gives a broad but shallow overview and provides links to the most relevant publications and other resources to further study the topics.
 
 - [Classical Computer Vision](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision)
 - [Machine Learning & Deep Learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning)
