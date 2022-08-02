@@ -86,9 +86,26 @@ Another option is weakly-supervised learning. Here, the idea is to use a form of
 
 The exact approaches also differ considerable depending on the task and type of weak labels.
 
-Finally, self-supervised learning is used to learn a good representation without any labels, using a so-called pretext task that can be formulated without labels and should prompt the model to learn features that are useful for the actual task of interest. The model pretrained with self-supervision is then fine-tuned with a few labels, similar to transfer learning (see previous section).
-TODO: contrastive
+Finally, self-supervised learning is used to learn a good representation without any labels, using a so-called pretext task that can be formulated without labels and causes the model to learn features that are useful for the actual task of interest. The model pretrained with self-supervision is then fine-tuned with a few labels, similar to transfer learning (see previous section).
+The most common approach to self supervised-learning are contrastive methods. They predict an embedding vector per sample and then apply a loss functions that attracts samples that should be "close" to each other (positive pairs) and repels samples that should be "far" (negative pairs). We do not have access to labels to define which samples should be close to each other or far apart, so instead we use pairs of samples that come from the same image under different augmentations as close pairs, and all pairs that do not derive from the same image as far apart pairs. Some of the most popular methods following this approach are:
+- [SimCLR](https://arxiv.org/abs/2002.05709?context=stat.ML) / [SimCLR v2](https://arxiv.org/abs/2006.10029)
+- [MoCo](https://arxiv.org/abs/1911.05722) / [MoCo v2](https://arxiv.org/pdf/2003.04297.pdf) / [MoCo v3](https://arxiv.org/pdf/2104.02057.pdf)
+
+The previous two families of methods require both positive (attractive) and negative (repulsive) pairs of samples. However, the need for negative pairs makes it necessary to train with large batch sizes, which increases the computational demand for training self-supervised methods significantly. MoCo already addresses this point by introducing a teacher model which uses the moving average of the student model's weights and a memory bank for negatives. Subsequent work has however shown that good self-supervised models can be learned without negatives, either by also employing a teacher model with moving averaged weigths in [BYOL](https://arxiv.org/abs/2006.07733), or by stopping gradients in [SimSiam](https://arxiv.org/abs/2011.10566). These two approaches make training self-supervised methods considerably simpler.
+
+Another approach to self-supervised learning is to mask parts of the input and use reconstruction of the masked parts as the pretext task. This approach has long been inferior to contrastive self-supervised learning, but the [Masked Auto Encoder](https://arxiv.org/abs/2111.06377??) has recently shown that using high masking ratios and vision transformers (see next section) for this task can result in state-of-the-art results for self-supervised training.
 
 ## Transformers for Vision
 
-https://sites.google.com/view/cvpr-2022-beyond-cnn
+CNNs have long been the dominant architecture for computer vision. However, in natural language processing (NLP) the dominant architecture is the [transformer](https://arxiv.org/abs/1706.03762?amp=1), which underlies all recent large generalist NLP models (e.g. [Bert](https://arxiv.org/abs/1810.04805), [GPT-3](https://arxiv.org/abs/2005.14165), [LaMDA](https://arxiv.org/abs/2201.08239)). Transformers are sequence to sequence models, that can model the interaction between elements of the sequence using a learned attention weighting mechanism.
+This success has spurred the adoption of transformers in computer vision as well, starting with the [Vision Transformer](https://arxiv.org/abs/2010.11929) (ViT). It divides the input images into 16x16 patches and brings these patches into a linear sequence, which forms the input to the transformer.
+
+Object detection: DETR, Deformable Detr, MAE-pretraining paper
+
+Segmentation: discuss complex decoders (SWIN Transformer) and simpler decoders (UNeTR, MAE-pretraining paper)
+
+Tracking: TrackFormer
+
+"Foundational" models: CLIP, Florence
+
+For a broader overview of vision transformers and their application to many computer vision tasks check out the [Beyond CNN workshop from CVPR 2022](https://sites.google.com/view/cvpr-2022-beyond-cnn).
