@@ -60,11 +60,20 @@ Another approach that does not quite fit any of the categories above is the [Flo
 
 ## Learning with Minimal Supervision
 
-Modelzoo
+As mentioned before, one of the main problems in microscopy image analysis is that sufficient training data or pre-trained models are often not available, making supervised training of suitable models or [transfer learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#transfer-learning--domain-adaptation) very challenging.
+In a recent effort [BioImage.IO](https://bioimage.io/) aims to change this by building an open-source model-zoo for microscopy image analysis where researchers can share pre-trained models and datasets.
+
+Still, due to the large variety of microscopy imaging modalities developing methods that can work with much less training data than conventional supervised approaches ("minimal supervision") are highly desirable.
 
 ### Generalist Methods
 
-cellpose, mesmer, mitonet
+The first strategy towards this goal is to build generalist models, i.e. models that can solve a given task (e.g. cell instance segmentation) for a broad range of modalities. Some of the most recent examples for such efforts are:
+
+- cellpose and recent variants ([cellpose v1](https://www.nature.com/articles/s41592-020-01018-x), [cellpose v2](https://www.biorxiv.org/content/10.1101/2022.04.01.486764v1), [omnipose](https://www.biorxiv.org/content/10.1101/2021.11.03.467199v4)): these models are trained for cell instance segmentation in light microscopy, making use of a very large and diverse dataset.
+- [Mesmer](https://www.nature.com/articles/s41587-021-01094-0): also tackles cell instance segmentation in light microscopy, but targets data with nucleus and cell soma markers to apply an instance segmentation based on seeded watersheds. It was also trained on a large and diverse training dataset.
+- [MitoNet](https://www.biorxiv.org/content/10.1101/2022.03.17.484806v1.full): a method for mitochondria segmentation in electron microscopy that was pre-trained in a self-supervised fashion (see below) and then trained using more data with labels
+
+While some of these methods yield good results in practice and have been adopted in many research settings, it is still unclear if their performance is on par with more specialized "single-domain" models, and a [recent comparative paper](TODO) suggests that this is not the case.
 
 ### Domain Adaptation
 
