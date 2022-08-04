@@ -15,10 +15,9 @@ This idea can be implemented in easy to use software like [ilastik](https://www.
 
 ## Semantic Segmentation
 
-[2D U-Net](https://arxiv.org/abs/1505.04597), [3D U-Net](https://arxiv.org/abs/1606.06650), [nn-U-Net](https://www.nature.com/articles/s41592-020-01008-z), [UNeTR](https://arxiv.org/abs/2103.10504
-)
-
-U-net (2d/3d), nn-Unet, UNeTR
+If enough training data is available, deep learning methods are state-of-the-art for semantic segmentation in microscopy. The methods used are similar to [semantic segmentation for natural images](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#semantic-segmentation), but the predominant CNN architecture is the 
+[U-Net](https://arxiv.org/abs/1505.04597) / [3D U-Net](https://arxiv.org/abs/1606.06650). It has recently been shown by the authors of [nn-U-Net](https://www.nature.com/articles/s41592-020-01008-z) that if trained correctly, the U-Net is still state-of-the-art for most medical imaging tasks (and this likely also holds for microscopy), even though it dates back to 2014/15. nn U-Net also introduces a pipeline for robust U-Net training.
+More recently, [transformers](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#transformers-for-vision) have been adopted for semantic segmentation in microscopy as well, in particular the [UNeTR](https://arxiv.org/abs/2103.10504) architcecture.
 
 ## Instance Segmentation
 
