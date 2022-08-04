@@ -73,19 +73,21 @@ The first strategy towards this goal is to build generalist models, i.e. models 
 - [Mesmer](https://www.nature.com/articles/s41587-021-01094-0): also tackles cell instance segmentation in light microscopy, but targets data with nucleus and cell soma markers to apply an instance segmentation based on seeded watersheds. It was also trained on a large and diverse training dataset.
 - [MitoNet](https://www.biorxiv.org/content/10.1101/2022.03.17.484806v1.full): a method for mitochondria segmentation in electron microscopy that was pre-trained in a self-supervised fashion (see below) and then trained using more data with labels
 
-While some of these methods yield good results in practice and have been adopted in many research settings, it is still unclear if their performance is on par with more specialized "single-domain" models, and a [recent comparative paper](TODO) suggests that this is not the case.
+While some of these methods yield good results in practice and have been adopted in many research settings, it is still unclear if their performance is on par with more specialized "single-domain" models, and a [recent comparative paper](https://www.biorxiv.org/content/10.1101/2021.06.09.447748v2.abstract) suggests that this is not the case.
 
 ### Domain Adaptation
 
-YNet, Shallow2Deep (??)
+Rather than training a generalist model, the idea behind domain adaptation is to make use of a source dataset with annotations for the same task as we want to solve on the target (new) dataset. We assume that we do not have any labels on the target dataset, or even if we have labels that the domain shift is to large to apply the "naive" transfer learning approach of just fine-tuning a model pre-trained on source on the new labeled data. Common approaches to domain adaptation are based on pseudo-labeling, similar to the approaches described for semi-supervised learning [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#semi-weak-and-self-supervision). An example for this work is given by recent work I collaborated in: [Shallow2Deep](https://static.frontiersin.org/articles/10.3389/fcomp.2022.805166/full) that combines shallow learning in ilastik with a so-called enhancer that is trained on source to improve predictions. On the target dataset domain adaptation is achieved by interactively training a random forest in ilastik, using the enhancer to improve its predictions and then using the enhancer predictions as pseudo-labels to train a "normal" segmentation network on target.
+
+Another approach is based on feature alignment of the source model to the target domain. This is exemplified by the [Y-Net approach](https://ieeexplore.ieee.org/abstract/document/8759383), which trains a U-Net with an extra data-reconstruction branch that is used to learn the feature alignment on target. Other feature alignment approaches rely on [adversarial training](https://arxiv.org/abs/1612.02649).
 
 ### Weak Supervision
 
-Spoco (??)
+Another approach to limit the required number of labels is [weakly supervised learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#semi-weak-and-self-supervision) to use a "weaker" form of labels that are cheaper to obtain. An example of this approach is [SPOCO](https://openaccess.thecvf.com/content/CVPR2022/html/Wolny_Sparse_Object-Level_Supervision_for_Instance_Segmentation_With_Pixel_Embeddings_CVPR_2022_paper.html), a method that can learn [embedding based instance segmentation](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Image-Analysis-for-Microscopy#embedding-based-instance-segmentation) based on sparse object level annotations. I.e. only a subset of the objects to be segmented have to be annotated, unlike in "trafitional" fully supervised learning where all the objects for the images in the training set have to be annotated.  
 
 ### Self-supervision
 
-CEM500k
+There have also been efforts to apply recent advances on [self-supervised learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#semi-weak-and-self-supervision) that have proven very successful for natural images to microscopy. So far, these approaches have not shown as much success in microscopy, with the best results seen in electron microscopy, where [CEM500k](https://elifesciences.org/articles/65894), a large dataset for the purpose of self-supervised learning, exists. It has been used to train the generalist mitochondria segmentation model [MitoNet](https://www.biorxiv.org/content/10.1101/2022.03.17.484806v1.full) (see also above).
 
 
 # Tracking
