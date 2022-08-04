@@ -26,7 +26,7 @@ More recently, [transformers](https://github.com/computational-cell-analytics/co
 
 TODO
 
-### Imbalanced Loss Functions
+### Imbalanced Segmentation Problems
 
 TODO
 
@@ -58,19 +58,19 @@ Rather than relying on foreground and/or boundary predictions, instance segmenta
 
 Another approach that does not quite fit any of the categories above is the [Flood Filling Network](https://www.nature.com/articles/s41592-018-0049-4), which recurrently predicts the current object mask. This method is popular for neuron segmentation in EM, but suffers from a much higher computational complexity than other methods because it needs to run an inference pass per neuron in the volume, rather than performing a single pass as in the other approaches.  
 
-## Learning with minimal supervision
+## Learning with Minimal Supervision
 
 Modelzoo
 
-### Generalist methods
+### Generalist Methods
 
 cellpose, mesmer, mitonet
 
-### Domain adaptation
+### Domain Adaptation
 
 YNet, Shallow2Deep (??)
 
-### Weak supervision
+### Weak Supervision
 
 Spoco (??)
 
