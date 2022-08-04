@@ -1,9 +1,11 @@
 Image analysis for microscopy is concerned with (semi-)automatically answering quantitative research questions that can be derived from microscopy image data by using [classical computer vision methods](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision) and [machine learning / deep learning](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning).
 Similar methods are also used for the analysis in medical imaging (CT, MRI, etc.) to assist diagnostics, though the detailed analysis requirements differ (for example analysis of anatomical features / organs rarely requires instance segmentation).
 
+
 # Segmentation
 
 Segmentation is often the prerequisite to downstream analysis task in order to answer questions about the populations of cells, organelles, etc. in the microscopy images. For this reason we often require instance segmentation to reason about individual objects.
+
 
 ## Shallow Methods & Interactive Segmentation
 
@@ -13,32 +15,56 @@ For this reason methods that are based on shallow learning have been very popula
 
 This idea can be implemented in easy to use software like [ilastik](https://www.ilastik.org/), which also makes it available to users without any coding experience. In particular, ilastik has the [PixelClassificationWorkflow](https://www.ilastik.org/documentation/pixelclassification/pixelclassification) for interactive semantic segmentation.
 
+
 ## Semantic Segmentation
 
 If enough training data is available, deep learning methods are state-of-the-art for semantic segmentation in microscopy. The methods used are similar to [semantic segmentation for natural images](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#semantic-segmentation), but the predominant CNN architecture is the 
 [U-Net](https://arxiv.org/abs/1505.04597) / [3D U-Net](https://arxiv.org/abs/1606.06650). It has recently been shown by the authors of [nn-U-Net](https://www.nature.com/articles/s41592-020-01008-z) that if trained correctly, the U-Net is still state-of-the-art for most medical imaging tasks (and this likely also holds for microscopy), even though it dates back to 2014/15. nn U-Net also introduces a pipeline for robust U-Net training.
-More recently, [transformers](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#transformers-for-vision) have been adopted for semantic segmentation in microscopy as well, in particular the [UNeTR](https://arxiv.org/abs/2103.10504) architcecture.
+More recently, [transformers](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#transformers-for-vision) have been adopted for semantic segmentation in microscopy as well, in particular the [UNeTR](https://arxiv.org/abs/2103.10504) architecture.
+
+### Data Augmentation
+
+TODO
+
+### Imbalanced Loss Functions
+
+TODO
+
 
 ## Instance Segmentation
 
-Nucleus + watershed: covid-if, mesmer
+As discussed in the previous [instance segmentation section](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundamentals:-Machine-Learning-&-Deep-Learning#instance-segmentation), this task is usually solved in two steps, first by predicting an intermediate representation (that can be learned in a differentiable fashion), followed by post-processing (that cannot be learned jointly!) to extract the instances from the intermediate evaluation.
+
+The most straight-forward approach to this task is via foreground prediction (see the previous section) followed by thresholding and [connected components](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision#connected-components--watershed). However, this approach falls short for touching objects (since they cannot be separated by connected component labeling). In this case the easiest approach is to also predict object boundaries (again using semantic segmentation) and then subtract the boundary predictions from foreground predictions before applying connected components.
+
+For the case of cell segmentation in light microscopy the images often have multiple channels, where one channel marks the nucleus and another marks cell membranes. In this case the cell segmentation problem can be solved with a [seeded watershed](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision#connected-components--watershed), where the nucleus segmentation is used as seeds and a boundary prediction based on the membrane channel as height map is used for seeds. For example, this approach has been successful applied for [cell segmentation in immunofluorescence](https://onlinelibrary.wiley.com/doi/full/10.1002/bies.202000257) and even in a [generalist approach for cell segmentation](https://www.nature.com/articles/s41587-021-01094-0) (see section below for more details).
 
 ### Graph-based instance segmentation
 
-superhuman snemi, mutex watershed (without SP), GASP (with SP)
-multicut based: my phd-thesis (chapter 2, 3, 4 (double check))
+Another approach to instance segmentation that relies on boundary predictions (see previous section) is graph-based instance segmentation. In this case the data is transformed into a graph representation, either by directly representing the pixel data as a grid graph, or by first computing [superpixels](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Fundametals:-Classical-Computer-Vision#superpixels) and using those to derive a region adjacency graph, in which each node corresponds to a superpixel and two nodes are connected via an edge if their respective superpixels are spatially adjacent. The boundary predictions are then used to derive edge weights (attractive for low boundary evidence, repulsive for high boundary evidence) and the graph is partitioned based on the edge weights. Finally, the resulting partition is projected back to the image in order to obtain the instance segmentation.
+This approach is particularly suitable for segmenting very dense objects, i.e. instance segmentation without any (or very little) background. Prime examples are [neuron segmentation in electron microscopy](https://www.nature.com/articles/nmeth.4151) or [cell segmentation in tissue](https://elifesciences.org/articles/57613).  
+
+Graph based instance segmentation can also be formulated based on [affinity predictions](https://arxiv.org/abs/1706.00120), which are similar to boundary predictions, but instead of predicting for each pixel whether it's part of a boundary or not predict whether it's part of a boundary across a given direction. Some of my previous work has explored instance segmentation with this approach via fast partitioning approaches [directly from pixels](https://openaccess.thecvf.com/content_ECCV_2018/html/Steffen_Wolf_The_Mutex_Watershed_ECCV_2018_paper.html) and [from pixels or superpixels](https://openaccess.thecvf.com/content/CVPR2022/html/Bailoni_GASP_a_Generalized_Framework_for_Agglomerative_Clustering_of_Signed_Graphs_CVPR_2022_paper.html).
+
+For a more thorough overview of these graph-based approaches please refer to [my PhD thesis](https://archiv.ub.uni-heidelberg.de/volltextserver/30147/), in particular Chapter 2, which gives an overview of superpixel based methods and Chapter 3, which deals with scaling these approaches to large volumetric.
 
 ### Embedding-based instance segmentation
 
-stardist, cellpose, patchperpix, spoco, embedseg
+Rather than relying on foreground and/or boundary predictions, instance segmentation can also be tackled by predicting an intermediate embedding that can be post-processed to obtain an instance segmentation. Several ideas and methods exist that follow this approach, for example:
+- predicting an embedding that is suitable for density clustering ([SPOCO](https://openaccess.thecvf.com/content/CVPR2022/html/Wolny_Sparse_Object-Level_Supervision_for_Instance_Segmentation_With_Pixel_Embeddings_CVPR_2022_paper.html), [EmbedSeg](https://arxiv.org/abs/2101.10033))
+- predicting shape descriptors for convex shapes that are turned into instances via non-maximum suppression ([StarDist](https://arxiv.org/abs/1806.03535))
+- predicting the distance gradient field ([CellPose](https://www.nature.com/articles/s41592-020-01018-x))
+- predicting implicit segment masks for each pixel ([PatchPerPix](https://arxiv.org/abs/2001.07626))
 
-flood filling (bit of an outlier)
+Another approach that does not quite fit any of the categories above is the [Flood Filling Network](https://www.nature.com/articles/s41592-018-0049-4), which recurrently predicts the current object mask. This method is popular for neuron segmentation in EM, but suffers from a much higher computational complexity than other methods because it needs to run an inference pass per neuron in the volume, rather than performing a single pass as in the other approaches.  
+
+## Learning with minimal supervision
+
+Modelzoo
 
 ### Generalist methods
 
 cellpose, mesmer, mitonet
-
-## Learning with minimal supervision
 
 ### Domain adaptation
 
@@ -50,13 +76,10 @@ Spoco (??)
 
 ### Self-supervision
 
-CEM500k, 
+CEM500k
 
 
 # Tracking
 
 
 # Denoising
-
-
-# ModelZoo
