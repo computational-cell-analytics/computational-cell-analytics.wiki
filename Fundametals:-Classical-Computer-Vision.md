@@ -48,6 +48,10 @@ The connected components algorithm can be used to convert a binary segmentation 
 
 Connected components cannot separate object that are touching. In this case the watershed algorithm can be used, which finds instances by growing regions based on a heightmap (often an image edge map is used). It is available as [skimage.segmentation.watershed](https://scikit-image.org/docs/stable/api/skimage.segmentation.html#skimage.segmentation.watershed).
 
+## Superpixels
+
+TODO
+
 ## Misc
 
 Another important function for image analysis is the distance transform: it computes the distance to foreground for each pixel in the image and can often be used to measure sizes, diameters, etc. It is available as [scipy.ndimage.distance_transform_edt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html).
