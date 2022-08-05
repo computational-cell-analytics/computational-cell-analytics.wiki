@@ -28,4 +28,5 @@ And if you want to refresh your math skills, check out [Essential Math for Data 
 
 ## Science
 
+- Community: https://forum.image.sc/
 - [Presenting Science: Papers, Talks & Posters](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Presenting-Science:-Papers,-Talks-&-Posters)
