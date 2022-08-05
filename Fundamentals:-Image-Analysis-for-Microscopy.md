@@ -92,5 +92,13 @@ There have also been efforts to apply recent advances on [self-supervised learni
 
 # Tracking
 
+Besides segmentation, tracking of cells (or other objects) over time is another important analysis task for time series of microscopy images. Similar tasks exist in natural images, for example pedestrian tracking in videos. However, the main difference to tracking in natural images is that cells can divide over time, which makes it necessary to track a lineage instead of just tracking objects.
+
+Many popular approaches to this task are based on "classical" assignment problems, for example [moral lineage tracing](https://arxiv.org/abs/1511.05512), the [ilastik tracking workflow](https://www.ilastik.org/documentation/tracking/tracking), tracking in [deepcell kiosk](https://deepcell-kiosk.readthedocs.io/en/master/) and [globally optimal approaches](https://arxiv.org/pdf/1501.05499.pdf). These methods first determine transition probabilities between objects in sequential frames and then solve a greedy or global assignment problem (integer linear problem) to determine the tracking assignments.
+
+More recently deep learning based methods have also been employed for tracking, for example [based on embeddings](https://www.sciencedirect.com/science/article/pii/S136184151930057X). Recent approaches can also learn from [sparse annotations](https://www.biorxiv.org/content/10.1101/2021.07.28.454016v1); and integration of deep learning based tools has already been started in [trackmate](https://www.nature.com/articles/s41592-022-01507-1), a popular [Fiji](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#fiji) plugin for cell tracking.
+ 
 
 # Denoising
+
+TODO
