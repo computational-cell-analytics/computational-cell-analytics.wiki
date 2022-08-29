@@ -13,18 +13,18 @@ SCC is the cluster available to all university employees (and students upon auth
 
 After your account is activated you need to [upload your ssh key](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) and can then access the login nodes at `login-mdc.hpc.gwdg.de` or `login-fas.hpc.gwdg.de`. Check out the [doc](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start) for more information on how to use the SCC cluster, in particular the [part on slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm).
 
+#### jupyter & GUI
+
+SCC offers a jupyter hub instance in order to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok) on the cluster. This service does not support GPUs yet! (Also unclear if it's possible to use the locally installed conda, if not than jupyter hub is only useful for teaching, but not for research / development. In this case, just provide command to start jupyter from your conda env and then connect to it via browser.)
+
+For a graphical user interface on SCC you can use [x2go](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). TODO explain more
+
 ### NHR / HLRN
 
 This is a cluster available to the broader research community, which (will eventually) offer significantly more resources than SCC (in particular GPUs). In order to get access to the system you will need to join the project for my group (which is still pending, so currently you don't have access to this resource yet). More information on NHR/HLRN can be found [here](https://www.gwdg.de/web/guest/hpc-on-campus/hlrn) and in [the NHR documentation](https://www.hlrn.de/doc/display/PUB/Usage+Guide). 
 
-## jupyter notebook & graphical user interface
-
-SCC offers a jupyter hub instance in order to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok) on the cluster. This service does not support GPUs yet!
-
 TODO 
-- graphical interface on SCC
-- using same python env in shell/slurm, jupyter hub and GUI
-- equivalent set up on NRH
+- GUI (and jupyter) on NHR
 
 ## Best Practices
 
