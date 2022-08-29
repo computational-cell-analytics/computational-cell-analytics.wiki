@@ -24,7 +24,7 @@ And if you want to refresh your math skills, check out [Essential Math for Data 
 
 - [Software & Tools](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools)
 - [Python & Libraries](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries)
-- [Computational Infrastructure @ Uni Goe](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Infrastructure-@-Uni-Goe)
+- [Computational Resources](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources)
 
 ## Science
 
