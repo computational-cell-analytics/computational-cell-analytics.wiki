@@ -25,7 +25,7 @@ TODO:
 - Don't lose your work! Use tmux or screen!
 - interactive sessions (shell & gui) for development & debugging; only submit jobs once things are working!
 - data transfer & storage: how to transfer data, how to access data from S3, where to store persistent and transient (scratch!) data
-- software installation: how to set up your conda env
+- software installation: how to set up your conda env, how to source `.bashrc` (add [this](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:bashrc) to `.profile`)
 - batch scripts: template files for batch scripts
 - `module` commands: how to use it and which software we can use
 
