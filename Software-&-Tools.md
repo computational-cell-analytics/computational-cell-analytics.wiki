@@ -3,6 +3,7 @@
 ## Linux, Shell etc.
 
 - tmux, screen
+- ssh
 
 ## git
 
