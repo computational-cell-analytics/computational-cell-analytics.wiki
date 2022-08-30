@@ -15,18 +15,22 @@ After your account is activated you need to [upload your ssh key](https://docs.g
 
 #### jupyter & GUI
 
-<---
+<!---  Trying to follow the procedure here: https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/ but the problem is that ssh connection to the nodes seems to be not possible.
+
 The best way to run jupyter notebook on the cluster is by installing jupyter in a conda environment (with the other dependencies you need) (`$ conda install jupyter`).
 You can then submit a jupyter server with the command
 ```
 $ srun hostname && jupyter notebook --no-browser --port=<XXXX>
 ```
-This will print the name of the node where your job is being started (`<HOSTNAME>`), as 
+This will print the name of the node where your job is being started (`<HOSTNAME>`) and start the jupyter server. Make sure to activate the correct conda environment before submitting the job and also note that you may need to add more options to the srun command, for example to ask for a gpu, or to ask for longer runtime.
+
 You then need to listen to the port you just opened (the number you used for `<XXXX>`) by running
 ```
 $ ssh -N -f -L localhost:<XXXX>:localhost:<YYYY> <USERNAME>@<HOSTNAME>.hpc.gwdg.de -i <KEY_FILE>
 ```
-in a terminal on your local machine.
+in a terminal on your local machine. Here, `<KEY_FILE>` is the file with the private ssh key for the SCC cluster (usually something like `~/.ssh/id_rsa_scc`), `<XXXX>` is the port you have opened on the cluster (same as above) and `<YYYY>` the port you open locally. 
+
+Once that is done you can open jupyter in your local browser at the address `localhost:<YYYY>`. This will also ask you to enter a token (=password); you can read the password from the text printed when starting the jupyter server, it's the sequence of letters after `token=`.
 --->
 
 SCC also offers a [jupyter hub instance](https://docs.gwdg.de/doku.php?id=en:services:application_services:jupyter:hpc) that can be used to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok). However, we use this service only for teaching since it is cumbersome to update the python environment used for it. 
