@@ -16,7 +16,7 @@ Once you have installed `mambaforge`, you can create new environments, activate 
 - You can activate this new environment via `mamba activate my-env` and then install new packages into it via `mamba install`. For example `mamba install napari` will install napari into the environment. If the package you want to install is not available from the default conda-forge repository, you can add custom repositories (called "channels") by adding `-c <CHANNEL_NAME>` to the command. For example, `mamba install -c pytorch pytorch torchvision` will install the packages `pytorch` and `torchvision` from the `pytorch` channel.
 - You can also use `pip`, the most commonly used python package manager, to install packages into a conda environment. Just activate the correct environment and run `pip install ...`. Please note that it's preferable to install packages via conda/mamba since installation via pip may lead to version conflicts; so only install via pip if the package you want is not available via conda. 
 
-For more details on how to use conda/mamba, check out [the conda tutorial](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html) (remember, you can just replace `conda ...` with `mamba ...` and the command will work the same in almost all cases).
+For more details on how to use conda/mamba, check out [the conda tutorial](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). You can just replace `conda ...` with `mamba ...` and the command will work the same in almost all cases. In the rest of the wiki I will always refer to conda and conda environments because they are more commonly used. Just remember that mamba works the same as conda.
 
 # Python Libraries
 
