@@ -15,7 +15,21 @@ After your account is activated you need to [upload your ssh key](https://docs.g
 
 #### jupyter & GUI
 
-SCC offers a jupyter hub instance in order to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok) on the cluster. This service does not support GPUs yet! (Also unclear if it's possible to use the locally installed conda, if not than jupyter hub is only useful for teaching, but not for research / development. In this case, just provide command to start jupyter from your conda env and then connect to it via browser.)
+<---
+The best way to run jupyter notebook on the cluster is by installing jupyter in a conda environment (with the other dependencies you need) (`$ conda install jupyter`).
+You can then submit a jupyter server with the command
+```
+$ srun hostname && jupyter notebook --no-browser --port=<XXXX>
+```
+This will print the name of the node where your job is being started (`<HOSTNAME>`), as 
+You then need to listen to the port you just opened (the number you used for `<XXXX>`) by running
+```
+$ ssh -N -f -L localhost:<XXXX>:localhost:<YYYY> <USERNAME>@<HOSTNAME>.hpc.gwdg.de -i <KEY_FILE>
+```
+in a terminal on your local machine.
+--->
+
+SCC also offers a [jupyter hub instance](https://docs.gwdg.de/doku.php?id=en:services:application_services:jupyter:hpc) that can be used to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok). However, we use this service only for teaching since it is cumbersome to update the python environment used for it. 
 
 For a graphical user interface on SCC you can use [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). First, set up x2go on your machine as described and connect to one of the frontends, e.g. `gwdu101`. This will open a terminal within an X session, which means that you can start graphical applications from it. You now have to options: you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images) or [start an interactive job](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue) with x-forwarding to run more computationally expensive jobs that need a GUI.
 
