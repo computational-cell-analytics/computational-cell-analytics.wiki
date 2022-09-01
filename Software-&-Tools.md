@@ -15,6 +15,14 @@ For other languages I would also recommend the IDEs from jetbrains: [CLion](http
 
 ## jupyter notebok
 
+[jupyter notebook] offers a convenient solution to run python code in an interactive fashion in the browser. It is especially well suited for data exploration or prototyping. You can either run jupyter notebooks on your local machine, use [google colab](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#google-colab), which offers a free GPU for Deep Learning applications, or [on computational resources offered by the Uni](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#jupyter--gui).
+
+Notebooks are a great tool, however they introduce new challenges w.r.t. code organization, version control and code review. To deal with these challenges, you should follow these best practices:
+
+Keep all your notebooks in git. This is easy when you run notebooks on your local machine or the Uni cluster. In google colab you can do this by opening the notebook from colab (see the screenshot below). If you do this, you can then also directly commit changes in the notbook you have made in colab via `File->Save a copy in github`.
+![image](https://user-images.githubusercontent.com/4263537/187942151-682e9a04-4313-4e71-b311-84240b23be3e.png)
+
+Refactor code that can be reused to `.py` files and import them in your notebook(s). If you work locally or on the cluster, you can do this by having `.py` files that are in your python path (or your own python library in your environment) and saving the relevant functions or classes there. If you're working in colab the best way to sync refactored code is to have it on github and use git to sync (you can run git commands on colab by running a cell with `!git ...`).
 
 # Image Analysis Software
 
