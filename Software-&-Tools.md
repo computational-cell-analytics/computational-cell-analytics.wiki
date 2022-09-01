@@ -15,7 +15,7 @@ For other languages I would also recommend the IDEs from jetbrains: [CLion](http
 
 ## jupyter notebok
 
-[jupyter notebook] offers a convenient solution to run python code in an interactive fashion in the browser. It is especially well suited for data exploration or prototyping. You can either run jupyter notebooks on your local machine, use [google colab](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#google-colab), which offers a free GPU for Deep Learning applications, or [on computational resources offered by the Uni](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#jupyter--gui).
+[jupyter notebook](https://jupyter.org/) offers a convenient solution to run python code in an interactive fashion in the browser. It is especially well suited for data exploration or prototyping. You can either run jupyter notebooks on your local machine, use [google colab](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#google-colab), which offers a free GPU for Deep Learning applications, or [on computational resources offered by the Uni](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#jupyter--gui).
 
 Notebooks are a great tool, however they introduce new challenges w.r.t. code organization, version control and code review. To deal with these challenges, you should follow these best practices:
 
