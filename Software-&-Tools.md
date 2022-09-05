@@ -7,6 +7,11 @@
 
 ## git
 
+Personal Access Token (PAT): https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
+
+storing credentials: `git config --global credential.helper store`
+For more secure mehthods: https://stackoverflow.com/questions/35942754/how-can-i-save-username-and-password-in-git
+
 ## Editors & IDEs
 
 We mostly use python and I recommend to use the [PyCharm](https://www.jetbrains.com/pycharm/) IDE to write python programs. It has [a good tutorial](https://www.jetbrains.com/help/pycharm/quick-start-guide.html) and you can also [apply for an educational license](https://www.jetbrains.com/community/education/#students) to use the advanced features of the pro version for free.
