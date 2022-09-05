@@ -15,25 +15,21 @@ After your account is activated you need to [upload your ssh key](https://docs.g
 
 #### jupyter & GUI
 
-<!---  Trying to follow the procedure here: https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/ but the problem is that ssh connection to the nodes seems to be not possible.
-
-The best way to run jupyter notebook on the cluster is by installing jupyter in a conda environment (with the other dependencies you need) (`$ conda install jupyter`).
-You can then submit a jupyter server with the command
+SCC offers a [jupyter hub instance](https://docs.gwdg.de/doku.php?id=en:services:application_services:jupyter:hpc) that can be used to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok). You can access it by going to [https://jupyter-hpc.gwdg.de/](https://jupyter-hpc.gwdg.de/). You can register a conda environment you have installed on the cluster with jupyter hub, by running the following commands (on the cluster):
 ```
-$ srun hostname && jupyter notebook --no-browser --port=<XXXX>
+$ conda activate <ENV_NAME>
+$ python3 -m ipykernel install --user --name <ENV_NAME> --display-name "<ENV_NAME>"
 ```
-This will print the name of the node where your job is being started (`<HOSTNAME>`) and start the jupyter server. Make sure to activate the correct conda environment before submitting the job and also note that you may need to add more options to the srun command, for example to ask for a gpu, or to ask for longer runtime.
+This requires `jupyter` to be installed in your env (which you can install via $conda install jupyter$). After this is done the kernel `<ENV_NAME>`  will be available in jupyterhub.
 
-You then need to listen to the port you just opened (the number you used for `<XXXX>`) by running
+By default, the root directory for jupyterhub will be in `~/jupyterhub-gwdg`. This means that you can only open notebooks that are below this folder. To enable opening notebooks from anywhere in your home directory (e.g. for opening notebooks that are in a git repository below home), you can simply create a softlink in the `jupyterhub-gwdg` folder by running
 ```
-$ ssh -N -f -L localhost:<XXXX>:localhost:<YYYY> <USERNAME>@<HOSTNAME>.hpc.gwdg.de -i <KEY_FILE>
+$ cd ~/jupyterhub-gwdg
+$ ln -s .. home
 ```
-in a terminal on your local machine. Here, `<KEY_FILE>` is the file with the private ssh key for the SCC cluster (usually something like `~/.ssh/id_rsa_scc`), `<XXXX>` is the port you have opened on the cluster (same as above) and `<YYYY>` the port you open locally. 
+on the cluster. Now you can follow this softlink to get access to the home directory and all files and folders below it.
 
-Once that is done you can open jupyter in your local browser at the address `localhost:<YYYY>`. This will also ask you to enter a token (=password); you can read the password from the text printed when starting the jupyter server, it's the sequence of letters after `token=`.
---->
-
-SCC also offers a [jupyter hub instance](https://docs.gwdg.de/doku.php?id=en:services:application_services:jupyter:hpc) that can be used to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok). However, we use this service only for teaching since it is cumbersome to update the python environment used for it. 
+Note that the jupyterhub does not offer gpu support yet, but this should follow soon.
 
 For a graphical user interface on SCC you can use [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). First, set up x2go on your machine as described and connect to one of the frontends, e.g. `gwdu101`. This will open a terminal within an X session, which means that you can start graphical applications from it. You now have to options: you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images) or [start an interactive job](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue) with x-forwarding to run more computationally expensive jobs that need a GUI.
 
