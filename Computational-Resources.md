@@ -20,7 +20,7 @@ SCC offers a [jupyter hub instance](https://docs.gwdg.de/doku.php?id=en:services
 $ conda activate <ENV_NAME>
 $ python3 -m ipykernel install --user --name <ENV_NAME> --display-name "<ENV_NAME>"
 ```
-This requires `jupyter` to be installed in your env (which you can install via $conda install jupyter$). After this is done the kernel `<ENV_NAME>`  will be available in jupyterhub.
+This requires `jupyter` to be installed in your env (which you can install via `conda install jupyter`). After this is done the kernel `<ENV_NAME>`  will be available in jupyterhub.
 
 By default, the root directory for jupyterhub will be in `~/jupyterhub-gwdg`. This means that you can only open notebooks that are below this folder. To enable opening notebooks from anywhere in your home directory (e.g. for opening notebooks that are in a git repository below home), you can simply create a softlink in the `jupyterhub-gwdg` folder by running
 ```
