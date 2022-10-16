@@ -123,7 +123,13 @@ There is preinstalled software on SCC that can be explored and loaded using the 
 
 ### conda / mamba
 
-While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. 
+While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. Conda in genral [https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co]
+
+Using conda via `module`
+
+Use the group mamba installation TODO
+
+Set up your own installation
 
 ## Slurm
 
