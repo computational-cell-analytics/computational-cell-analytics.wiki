@@ -2,6 +2,12 @@ The university cluster (SCC) is available to all university employees (and stude
 
 ## Access SCC
 
+You access to the SCC via ssh. Once you went through all the steps to gain access the first time, you just need to run `$ ssh -i <KEY_FILE> <USER>@login-mdc.hpc.gwdg.de` in a terminal locally. For example this command can look like:
+```
+C:\Users\anwai> ssh -i .ssh/id-rsa archit@login-mdc.hpc.gwdg.de
+```
+After that you need to enter your ssh passphrase (see below for details).
+
 ### Step 0: Get a full GWDG account
 
 To access SCC you need to [activate your GWDG account](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:account_activation). How to do this depends on whether you are
@@ -62,10 +68,19 @@ C:\Users\anwai> ssh -i .ssh/id-rsa archit@login-mdc.hpc.gwdg.de
 4. Enter your passphrase. Then you will have access to a shell on the cluster.
 
 Troubleshooting: if any of the steps above don't work:
-- make sure you are in the university network (either you are on campus or [connected via vpn](TODO))
+- make sure you are in the university network (either you are on campus or [connected via vpn](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn))
 - read [the documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) especially [the common problems](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh:common_problems).
 
 ### Access SCC from home via VPN
+
+To access SCC (or other computational resources offered by GWDG) from outside the campus you need to be in the University VPN ([GÖNET]/doku.php?id=en:services:network_services:goenet:start)(https://docs.gwdg.de/doku.php?id=en:services:network_services:goenet:start)
+
+1. Set up the VPN:
+    - on windows: install the [Cisco AnyConnect VPN client](https://docs.gwdg.de/doku.php?id=en:services:network_services:vpn:start) You can download it from [here](Step 1 : Getting into the [GÖ](https://docs.gwdg.de/doku.php?id=en:services:network_services:goenet:start), where you need to enter your GWDG credentials or directly from [here](https://software.cisco.com/download/home/286281283/type/282364313/release/4.10.05111?i=!pp).
+    - on linux: you can either install the AnyConnectClient or use your network manager. See [the documentation](https://docs.gwdg.de/doku.php?id=en:services:network_services:vpn:linux) for details.
+2. On windows: install the software, open it and enter **vpn.gwdg.de** in the first prompt. After clicking **Connect** enter your GWDG username and password in the second prompt. See the screenshot:
+![image](https://user-images.githubusercontent.com/4263537/196030955-de6f4854-e32b-4d0b-9bdd-f44e8fa1997a.png)
+(On linux you can activate the VPN via your network manager.)
 
 ## Data storage / Filesystems
 
