@@ -135,7 +135,7 @@ While some of the basic software we need is available via the `module` command, 
 
 #### Own Conda/mamba installation 
 
-3. Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
+3.) Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
 
 Which of the three options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1. If you follow the "typical" computation patterns in the group based around pytorch use 2. If you need many other custom dependencies use 3.  
 
