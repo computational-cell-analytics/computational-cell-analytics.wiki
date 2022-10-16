@@ -117,9 +117,13 @@ Working on a cluster can be challenging in the beginning. For general tips, usef
 
 ### Preinstalled software: "module"
 
-There is preinstalled software on SCC that can be explored and loaded using the `module` command. 
+There is preinstalled software on SCC that can be explored and loaded using the `module` command. The two most important commands are `module spider` and `module load` to search for and load packages. For example to search for and then load gcc:
+- `$ module spider gcc`
+- `$ module load gcc`
 
 ### conda / mamba
+
+While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. 
 
 ## Slurm
 
@@ -127,10 +131,23 @@ There is preinstalled software on SCC that can be explored and loaded using the 
 
 ## More information & help
 
-https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing
+[slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing)
 
-#### jupyter
+#### GUI
 
+For a graphical user interface on SCC you can use [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). First, set up x2go on your machine as described and connect to one of the frontends, e.g. `gwdu101`. This will open a terminal within an X session, which means that you can start graphical applications from it. You now have to options: you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images) or [start an interactive job](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue) with x-forwarding to run more computationally expensive jobs that need a GUI.
+
+The screenshot below shows an example: the x2go session is started on `gwdu101`, where I start an interactive slurm job with x-forwarding (which is then started on the host `dmp079`, but this is just a detail shown here to illustrate that our job is run on another machine, which now has dedicated computational resources for our job). In this interactive session I then start the GUI application (in this case [napari](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#napari), after activating a conda environment where it is installed.)
+![image](https://user-images.githubusercontent.com/4263537/187244110-1be72352-a2d6-477f-b4cb-184d7c89d3a6.png)
+
+
+<!----
+
+Old parts from this documentation that is currently not relevant:
+- using jupyter hub -> not useful because we only get K40 GPUs that don't support current pytorch.
+---->
+
+<!----
 SCC offers a [jupyter hub instance](https://docs.gwdg.de/doku.php?id=en:services:application_services:jupyter:hpc) that can be used to run [jupyter notebook](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#jupyter-notebok). You can access it by going to [https://jupyter-hpc.gwdg.de/](https://jupyter-hpc.gwdg.de/). You can register a conda environment you have installed on the cluster with jupyter hub, by running the following commands (on the cluster):
 ```
 $ conda activate <ENV_NAME>
@@ -144,12 +161,4 @@ $ cd ~/jupyterhub-gwdg
 $ ln -s .. home
 ```
 on the cluster. Now you can follow this softlink to get access to the home directory and all files and folders below it.
-
-Note that the jupyterhub does not offer gpu support yet, but this should follow soon.
-
-#### GUI
-
-For a graphical user interface on SCC you can use [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). First, set up x2go on your machine as described and connect to one of the frontends, e.g. `gwdu101`. This will open a terminal within an X session, which means that you can start graphical applications from it. You now have to options: you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images) or [start an interactive job](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue) with x-forwarding to run more computationally expensive jobs that need a GUI.
-
-The screenshot below shows an example: the x2go session is started on `gwdu101`, where I start an interactive slurm job with x-forwarding (which is then started on the host `dmp079`, but this is just a detail shown here to illustrate that our job is run on another machine, which now has dedicated computational resources for our job). In this interactive session I then start the GUI application (in this case [napari](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#napari), after activating a conda environment where it is installed.)
-![image](https://user-images.githubusercontent.com/4263537/187244110-1be72352-a2d6-477f-b4cb-184d7c89d3a6.png)
+--->
