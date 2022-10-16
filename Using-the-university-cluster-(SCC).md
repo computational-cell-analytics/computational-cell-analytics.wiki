@@ -125,9 +125,15 @@ There is preinstalled software on SCC that can be explored and loaded using the 
 
 While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are three different options for setting up conda/mamba on SCC:
 
-1. Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
+#### Conda installation from module 
 
-2. Use the  conda/mamba installation available in the group folder. TODO (explain how to activate it, what environments there are and the things to note: don't install into the existing envs, set up your own envs if you need to)
+1.) Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
+
+#### Conda/mamba installation from group folder
+
+2.) Use the  conda/mamba installation available in the group folder. TODO (explain how to activate it, what environments there are and the things to note: don't install into the existing envs, set up your own envs if you need to)
+
+#### Own Conda/mamba installation 
 
 3. Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
 
