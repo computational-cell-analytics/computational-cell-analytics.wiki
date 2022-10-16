@@ -1,4 +1,12 @@
-The university cluster (SCC) is available to all university employees (and students after requesting access). It offers CPU and GPU resources as well as data storage. You can find more information and the general user documentation [here](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start).
+The university cluster (SCC) is available to all university employees (and students after requesting access). It offers CPU and GPU resources as well as data storage. You can also find more information in the [general user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start).
+
+Here, we will cover the most important topics for working with SCC in our group:
+- [Accessing SCC](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc)
+- [Using the filesystems](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#data-storage--filesystems)
+- [Using and setting up software](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#software)
+- [Job submission via slurm](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#slurm)
+- [Using GUIs & jupyter](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#gui--jupyter)
+- [How to find more information and get help](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#more-information--help)
 
 ## Access SCC
 
@@ -84,15 +92,32 @@ To access SCC (or other computational resources offered by GWDG) from outside th
 
 ## Data storage / Filesystems
 
-### Home directory
+The cluster offers two main filesystems that are of interest to us:
+the `Home` filesystem where your home directory is located. It has a disk quota limited to 25 GB by default (can be increased), and the data on it is backed up.
 
-### Scratch
+And the `scratch` filesystem. It has much more available storage and the data access to it is faster compared to `Home`. The data on scratch is not backed up. There are two locations to store your data on scratch: your own folder in `/scratch/users/<USER>` and our group folder for our shared data `/scratch/projects/cca`.
 
-### Group directory
+The general recommendation for using these filesystems and locations is:
+- use `Home` for code and other small important data that should be backed up.
+- use your scratch folder for storing data and temporary data that is produced during computations. (A side-note: the SCC mentions `scratch1` and `scratch2`; we are only interested in `scratch1` and `scratch2` will hopefully disappear soon.)
+- use the group scratch folder to access and store common data that should be available to others in the group. Note that you need to be in the `cca` group to have access to it. If you are not yet please let me (Constantin) know so that I can prompt GWDG to add you to it.
+
+For datatransfer to and from SCC you can use `scp` or `rsync` (`rsync` is recommended for transferring large files since it can recover from interrupted connections). See [this link](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:transfer_data) for more information.
+If you want to add new data to the group folder (`/scratch/projects/cca`) please follow the existing folder hierarchy and document the data that you're adding: there's a root folder for different kinds of data, currently:
+- `data`: for "actual" data, e.g. datasets for deep learning experiments.
+- `networks`: for deep learning models, in particular model checkpoints.
+- `software`: for shared software.
+Please put newly added items into a subfolder or hierarchy of subfolders with meaningful names and add a `README.md` file to document the data you have added, as an example for a dataset description see `/scratch/projects/cca/data/livecell/LiveCELL/README.md`. If you have items that don't fit any of the existing categories you can also create a new root folder.
+
+For more info on the filesystems in general check out [this link](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:file_systems)
 
 ## Software
 
+Working on a cluster can be challenging in the beginning. For general tips, useful tools and strategies check out [these best practices](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#best-practices).
+
 ### Preinstalled software: "module"
+
+There is preinstalled software on SCC that can be explored and loaded using the `module` command. 
 
 ### conda / mamba
 
@@ -101,6 +126,8 @@ To access SCC (or other computational resources offered by GWDG) from outside th
 ## GUI & jupyter
 
 ## More information & help
+
+https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing
 
 #### jupyter
 
