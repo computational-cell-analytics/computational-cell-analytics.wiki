@@ -18,7 +18,54 @@ After your account is activated you need to [upload your ssh key](https://docs.g
 
 ### Step 2: Connect via ssh
 
-### Access the system from home via VPN
+The SCC can be accessed via [ssh](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh). If you want to connect to it from home you need to be in [the university VPN](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn).
+
+Before you can access SCC you need to upload your public ssh key:
+1. generate a ssh key using the command `$ ssh-keygen -t rsa -b 2048 -f <KEY_FILE>`. Here's an example for this on windows:
+```
+Microsoft Windows [Version 10.0.22621.521]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\anwai> ssh-keygen -t rsa -b 2048 -f .ssh/id-rsa
+```
+> Press Enter
+```
+Generating public/private rsa key pair.
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again:
+Your identification has been saved in .ssh/id-rsa.
+Your public key has been saved in .ssh/id-rsa.pub.
+The key fingerprint is:
+SHA256:JIFSfI6/QBdnUaVsjKdHIfCqw1yeZykuuKDp07MlsbM win10-virtual@DESKTOP-N8DT68R
+The key's randomart image is:
++---[RSA 2048]----+
+|   o..o.ooo..    |
+|  . o ooo= o     |
+|   . +.++ xx     |
+|    o o+ -       |
+|   . o+ S .      |
+|   oo*.o .       |
+|  o.O+*.         |
+| + =o*o.         |
+|+...+Eo          |
++----[SHA256]-----+
+```
+> What is the passphrase? It's a password you will need to unlock your ssh key. It's best to choose a short password; you will need to enter it when accessing SCC via ssh.
+> After the command ran successfully it will create your private key file <KEY_FILE> and the corresponding public key <KEY_FILE>.pub. You should only share the public key, never the private one!
+> Note: make sure the root level folder where you store the key files exists. For example if you enter `-i .ssh/id_rsa` make sure the `.ssh` folder exists.
+2. [Upload the key to your GWDG Account](https://www.gwdg.de/my-account). Log in with your account credentials, scroll down to `Other Settings` and click "edit". Now add the public key:
+> Open <KEY_FILE>.pub with a text editor and copy the entire text. It should look like `ssh rsa *****...`. Paste it in the online form
+3. Now you can connect to the system via ssh: `$ ssh -i <KEY_FILE> <USER>@login-mdc.hpc.gwdg.de`. For example:
+```
+C:\Users\anwai> ssh -i .ssh/id-rsa archit@login-mdc.hpc.gwdg.de
+```
+4. Enter your passphrase. Then you will have access to a shell on the cluster.
+
+Troubleshooting: if any of the steps above don't work:
+- make sure you are in the university network (either you are on campus or [connected via vpn](TODO))
+- read [the documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) especially [the common problems](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh:common_problems).
+
+### Access SCC from home via VPN
 
 ## Data storage / Filesystems
 
