@@ -28,10 +28,6 @@ After you have applied for the account you will get your account details from a 
 
 ### Step 1: Upload your ssh key
 
-After your account is activated you need to [upload your ssh key](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) and can then access the login nodes at `login-mdc.hpc.gwdg.de`. Check out the [doc](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start) for more information on how to use the SCC cluster, in particular the [part on slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm).
-
-### Step 2: Connect via ssh
-
 The SCC can be accessed via [ssh](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh). If you want to connect to it from home you need to be in [the university VPN](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn).
 
 Before you can access SCC you need to upload your public ssh key:
