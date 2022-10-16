@@ -123,21 +123,34 @@ There is preinstalled software on SCC that can be explored and loaded using the 
 
 ### conda / mamba
 
-While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. Conda in genral [https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co]
+While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are three different options for setting up conda/mamba on SCC:
 
-Using conda via `module`
+1. Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
 
-Use the group mamba installation TODO
+2. Use the  conda/mamba installation available in the group folder. TODO (explain how to activate it, what environments there are and the things to note: don't install into the existing envs, set up your own envs if you need to)
 
-Set up your own installation
+3. Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
+
+Which of the three options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1. If you follow the "typical" computation patterns in the group based around pytorch use 2. If you need many other custom dependencies use 3.  
 
 ## Slurm
 
+TODO
+
 ## GUI & jupyter
+
+TODO
 
 ## More information & help
 
-[slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing)
+If you want more information on the SCC system:
+- check out the [user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start)
+- or watch the tutorial we held in one of the group seminars ( [video](TODO), [slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing))
+
+If you have questions or run into issues:
+- ask in the group ;).
+- join the `#hpc-users` channel in rocket chat and ask there
+- or open a ticket with gwdg by writing an email to `hpc-support@gwdg.de`
 
 #### GUI
 
