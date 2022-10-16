@@ -113,7 +113,7 @@ For more info on the filesystems in general check out [this link](https://docs.g
 
 ## Software
 
-Working on a cluster can be challenging in the beginning. For general tips, useful tools and strategies check out [these best practices](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#best-practices).
+Working on a cluster can be challenging in the beginning. For tips, tools and strategies check out [the best practices for working on a cluster](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#best-practices).
 
 ### Preinstalled software: "module"
 
