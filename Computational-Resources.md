@@ -11,13 +11,27 @@ Getting started with compute clusters can be quite challenging. If anything is u
 
 ## Best Practices
 
+Working in a cluster environment can be quite challenging. One of the most important practices is to use interactive sessions or jupyter for development and debugging, and only submit batch jobs once things are working to run longer computations (e.g. full training of a network). Some more important practices and tools are:
+
+### Learn to use the shell
+
+Since you will mostly work in the shell on the cluster learning how to use it properly is very important. There are many good tutorials, if you're not very familiar with it yet, for example [this one](https://swcarpentry.github.io/shell-novice/).
+
+### Use tmux / screen
+
+TODO
+
+### Editors & IDEs
+
+TODO explain some vim basics + remote execution for IDEs (links for pycharm, vscode)
+
+<!--- some more things that could be added, but may be better suited for the SCC page
 TODO:
-- Don't lose your work! Use tmux or screen!
-- interactive sessions (shell & gui) for development & debugging; only submit jobs once things are working!
 - data transfer & storage: how to transfer data, how to access data from S3, where to store persistent and transient (scratch!) data
 - software installation: how to set up your conda env, how to source `.bashrc` (add [this](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:bashrc) to `.profile`), set up conda so that it can be used from shell/slurm, jupyter and gui ?!?
 - batch scripts: template files for batch scripts
 - `module` commands: how to use it and which software we can use
+--->
 
 # Other Resources
 
