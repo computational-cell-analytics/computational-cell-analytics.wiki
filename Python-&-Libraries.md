@@ -2,13 +2,17 @@ The main programming language we use for our research is python. Below you find 
 
 # Installing python: Conda, Pip & Co
 
-There are many different ways to install python, manage python environments and install python packages. I highly recommend to use `mambaforge` for this, which is one of the fastest and most lightweight solutions. To understand what `mambaforge` is, we first need to cover some basics:
-- `conda` is a python package manager (technically it supports many other languages too, not only python!), which also manages different python environments. Having different environments is very useful to run programs that require different python versions or have other incompatible dependencies.
-- `mamba` is a reimplementation of `conda` in C++. It is fully compatible with `conda` (which means you can use both `mamba` and `conda` to work on the same environment) and has almost exactly the same command line interface as `conda`. It is significantly faster than `conda`.
-- `conda-forge` is an open-source repository for conda packages (i.e. software that can be installed via `conda` or `mamba`). It is free to use, unlike the commercial Anaconda repository (which is maintained by the company that has initially developed `conda`; note that `conda` itself is open-source and free!).
+There are many different ways to install python, manage python environments and install python packages. For our purposes the recommended way is using `mambaforge`, which is one of the fastest and most lightweight solutions. To understand what `mambaforge` is we first need to cover some basics:
+- `conda` is a python package manager (technically it supports many other languages too, not only python!), which also manages different environments. Having different environments enables running applications that require different python versions or have incompatible dependencies.
+- `mamba` is a re-implementation of `conda` in C++. It is fully compatible with `conda` (which means you can use both `mamba` and `conda` to work on the same environment) and has almost exactly the same command line interface as `conda`. It is significantly faster than `conda`.
+- `conda-forge` is an open-source repository for conda packages (i.e. packages that can be installed via `conda` or `mamba`). It is free to use, unlike the commercial Anaconda repository (which is maintained by the company that has initially developed `conda`; note that `conda` itself is open-source and free!).
 - Finally, `mambaforge` is a distribution of `conda` and `mamba` that uses `conda-forge` as the default repository for conda packages. We use it because it offers all the advantages of `conda`, is fast and free-to-use.
 
+## Installing mambaforge
+
 You can download `mambaforge` from [here](https://github.com/conda-forge/miniforge#mambaforge) and then install it following [these instructions](https://github.com/conda-forge/miniforge#install). For more information on python environments etc., check out [this overview article](https://jni.github.io/using-python-for-science/intro-to-environments.html).
+
+## Using mamba/conda
 
 Once you have installed `mambaforge`, you can create new environments, activate environments and install packages using the `mamba` command. Here are some first steps and important notes:
 - After installation, you will have the `base` environment, which you can activate with the command `mamba activate`. You should avoid installing any packages (there are some exceptions, but only do this if you know what you're doing!) into this environment, since dependency issues in `base` can make the complete conda installation (`mambaforge` installation in our case) incompatible.
@@ -16,7 +20,7 @@ Once you have installed `mambaforge`, you can create new environments, activate 
 - You can activate this new environment via `mamba activate my-env` and then install new packages into it via `mamba install`. For example `mamba install napari` will install napari into the environment. If the package you want to install is not available from the default conda-forge repository, you can add custom repositories (called "channels") by adding `-c <CHANNEL_NAME>` to the command. For example, `mamba install -c pytorch pytorch torchvision` will install the packages `pytorch` and `torchvision` from the `pytorch` channel.
 - You can also use `pip`, the most commonly used python package manager, to install packages into a conda environment. Just activate the correct environment and run `pip install ...`. Please note that it's preferable to install packages via conda/mamba since installation via pip may lead to version conflicts; so only install via pip if the package you want is not available via conda. 
 
-For more details on how to use conda/mamba, check out [the conda tutorial](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). You can just replace `conda ...` with `mamba ...` and the command will work the same in almost all cases. In the rest of the wiki I will always refer to conda and conda environments because they are more commonly used. Just remember that mamba works the same as conda.
+For more details on how to use conda/mamba, check out [the conda tutorial](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html) or [this introduction](https://astrobiomike.github.io/unix/conda-intro). You can just replace `conda ...` with `mamba ...` and the command will work the same in almost all cases. In the rest of the wiki I will always refer to conda and conda environments because they are more commonly used. Just remember that mamba works the same as conda.
 
 # Python Libraries
 
