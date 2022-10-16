@@ -135,7 +135,11 @@ Which of the three options to use depends on the kind of your project: if you on
 
 ## Slurm
 
-TODO
+When you login to SCC you will enter a login node. You should not run any costly computation on it! Instead, computation should be submitted via [slurm](TODO). 
+
+### Interactive session
+
+### Batch jobs
 
 ## GUI & jupyter
 
@@ -151,6 +155,8 @@ If you have questions or run into issues:
 - ask in the group ;).
 - join the `#hpc-users` channel in rocket chat and ask there
 - or open a ticket with gwdg by writing an email to `hpc-support@gwdg.de`
+
+
 
 #### GUI
 
