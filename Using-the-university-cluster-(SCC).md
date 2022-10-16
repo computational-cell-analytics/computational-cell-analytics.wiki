@@ -4,9 +4,21 @@ The university cluster (SCC) is available to all university employees (and stude
 
 ### Step 0: Get a full GWDG account
 
+To access SCC you need to [activate your GWDG account](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:account_activation). How to do this depends on whether you are
+- an employee: write an email to hpc-support@gwdg.de and request that your account should be activated. Include your username in the email and use your university mail to write it.
+- a student: fill out [this form](https://lotus1.gwdg.de/gwdgdb/benutzer_input.nsf/Application?OpenForm). See the screenshot with some prefilled parts of the form below:
+
+![image](https://user-images.githubusercontent.com/4263537/196029836-a88f3e36-c76b-4e87-948c-b4639ed3b8cd.png)
+
+After you have applied for the account you will get your account details from a GWDG admin.
+
 ### Step 1: Upload your ssh key
 
+After your account is activated you need to [upload your ssh key](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) and can then access the login nodes at `login-mdc.hpc.gwdg.de`. Check out the [doc](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start) for more information on how to use the SCC cluster, in particular the [part on slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm).
+
 ### Step 2: Connect via ssh
+
+### Access the system from home via VPN
 
 ## Data storage / Filesystems
 
@@ -27,12 +39,6 @@ The university cluster (SCC) is available to all university employees (and stude
 ## GUI & jupyter
 
 ## More information & help
-
-
-
-To access it you need to activate your account for the cluster use (needs extra application for students). See the [SCC documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start) for details.
-
-After your account is activated you need to [upload your ssh key](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) and can then access the login nodes at `login-mdc.hpc.gwdg.de`. Check out the [doc](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start) for more information on how to use the SCC cluster, in particular the [part on slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm).
 
 #### jupyter
 
