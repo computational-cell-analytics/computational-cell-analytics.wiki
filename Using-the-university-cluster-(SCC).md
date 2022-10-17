@@ -127,7 +127,33 @@ While some of the basic software we need is available via the `module` command, 
 
 #### Conda/mamba installation from group folder
 
-2) Use the  conda/mamba installation available in the group folder. TODO (explain how to activate it, what environments there are and the things to note: don't install into the existing envs, set up your own envs if you need to)
+2) Use the  conda/mamba installation available in the group folder: `/scratch/projects/cca/software/mambaforge/bin/conda` contains a shared conda installation for our group. 
+In order to use it you need to copy/paste the following code into your `~/.bashrc` file (and when you do this the first time also source it: `source ~/.bashrc`). 
+```
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/scratch/projects/cca/software/mambaforge/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/scratch/projects/cca/software/mambaforge/etc/profile.d/conda.sh" ]; then
+        . "/scratch/projects/cca/software/mambaforge/etc/profile.d/conda.sh"
+    else
+        export PATH="/scratch/projects/cca/software/mambaforge/bin:$PATH"
+    fi  
+fi
+unset __conda_setup
+
+if [ -f "/scratch/projects/cca/software/mambaforge/etc/profile.d/mamba.sh" ]; then
+    . "/scratch/projects/cca/software/mambaforge/etc/profile.d/mamba.sh"
+fi
+# <<< conda initialize <<<
+This conda installation has the following shared environments installed:
+- `main`: python 3.10 environment that contains all dependencies for our ["usual" set-up](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-group-software-stack)
+
+Please do not install any packages into these shared environments; this could interfere with what others are doing. If you need a new package that is not available, please do one of the following:
+- let me (Constantin) know and I can check if it can be installed
+- or create your own environment. Just check that the name you want does not exist yet.
 
 #### Own Conda/mamba installation 
 
@@ -135,24 +161,58 @@ While some of the basic software we need is available via the `module` command, 
 
 Which of the three options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1) If you follow the "typical" computation patterns in the group based around pytorch use 2) If you need many other custom dependencies use 3)
 
-
 ## Slurm
 
-When you login to SCC you will enter a login node. You should not run any costly computation on it! Instead, computation should be submitted via [slurm](TODO). 
+When you login to SCC you will enter a login node. You should not run any costly computation on it! Instead, computation should be submitted via [slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm). 
+Here we give just a short overview for the most important slurm commands for our purposes, for a more in-depth explanation please check out [the videos by GWDG that explain slurm in more detail](TODO).
 
 ### Interactive session
 
-TODO
-
+You can get an interactive session, this means a shell on one of the compute nodes, with the following command:
+tion_services:high_performance_computing:running_jobs_slurm)
 ```
-srun --x11 -c 12 -N 1 -p int --pty bash
+srun -c 12 -N 1 -p int --pty bash
+```
+Here, with `-p int` you request that your job is put on the interactive queue, which means it will get scheduled faster, and `--pty bash` requests for a shell. The other options specify your requested resources; please refer to the [documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm) for details.
+
+If you instead want an interactive session with a GPU, run the following command:
+```
+srun -p gpu -G 1 -N 1 --pty bash
+```
+with `-p gpu` you submit the job to the GPU queue, and `-G 1` requests one GPU. If you want a specific gpu, for example a V100, use the following command:
+```
+srun -p gpu -G v100:1 --pty bash
 ```
 
 ### Batch jobs
 
-TODO
+You can also use slurm to submit batch jobs. Batch jobs are defined in a script and are submitted using the `sbatch` command. For example, the `train.sbatch` script:
+```
+#! /bin/bash
+#SBATCH -c 8
+#SBATCH --mem 64G
+#SBATCH -p gpu
+#SBATCH -t 720
+#SBATCH -G v100:1
+source activate my-env
+python run_training.py
+```
+defines a job for training a neural network. It consists of the slurm configuration that are marked by the `#SBATCH` comments and use the same parameters as `srun`. After the configurations the actual commands that should be run by the job are listed, in this case activating a conda environment and running the python training script.
 
-TODO: advanced scripts for submitting gpu jobs and jupyter servers
+You submit the job by running `$ sbatch train.sbatch`. Once it's submitted, you can check the status of your job(s) by running `$ squeue -u <USER>`. After the job has started its output will be written to the file `slurm-<JOBID>.out`. You can find the job id in the `squeue` command.
+
+### Available GPUs
+
+The following GPUs are currently available on SCC:
+```
+v100    : Tesla V100-PCIE-32GB
+gtx1080 : GeForce GTX 1080
+gtx980  : GeForce GTX 980
+k40     : Nvidia Tesla K40
+```
+> so to request a V100 gpu you need to use the `-G v100:1`, for a GTX1080 `-G gtx108:1` and so on.
+
+For our purposes the V100s and GTX1080s are the most useful GPUs. For a full overview of the available hardware on SCC check [this link](https://www.gwdg.de/web/guest/hpc-on-campus/scc).
 
 ## GUI & jupyter
 
@@ -162,7 +222,7 @@ SCC offers a graphical user interface via [the x2go client](https://docs.gwdg.de
 - This will open a terminal with an X session, which means that you can start applications with a graphical user interface from it.
 - You now have to options: 
     - you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images).
-    - or [start an interactive job with x-forwarding](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#interactive-session) to run more expensive jobs that need a GUI.
+    - or [start an interactive job](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#interactive-session) with x-forwarding to run more expensive jobs that need a GUI. To enable x-forwarding add `--x11` to the `srun` command options.
 
 ![image](https://user-images.githubusercontent.com/4263537/196112263-793d4837-5d16-4ea0-aa5b-b8c9ed7bd83b.png)
 
@@ -194,7 +254,7 @@ jupyter lab --ip=$(hostname -i) --no-browser
 
 If you want more information on the SCC system:
 - check out the [user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start)
-- or watch the tutorial we held in one of the group seminars ( [video](TODO), [slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing))
+- or watch the tutorial we held in one of the group seminars ([video](https://youtu.be/dGCZVaexMYI), [slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing))
 
 If you have questions or run into issues:
 - ask in the group ;).
