@@ -123,17 +123,18 @@ While some of the basic software we need is available via the `module` command, 
 
 #### Conda installation from module 
 
-1.) Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
+1) Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
 
 #### Conda/mamba installation from group folder
 
-2.) Use the  conda/mamba installation available in the group folder. TODO (explain how to activate it, what environments there are and the things to note: don't install into the existing envs, set up your own envs if you need to)
+2) Use the  conda/mamba installation available in the group folder. TODO (explain how to activate it, what environments there are and the things to note: don't install into the existing envs, set up your own envs if you need to)
 
 #### Own Conda/mamba installation 
 
-3.) Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
+3) Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
 
-Which of the three options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1. If you follow the "typical" computation patterns in the group based around pytorch use 2. If you need many other custom dependencies use 3.  
+Which of the three options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1) If you follow the "typical" computation patterns in the group based around pytorch use 2) If you need many other custom dependencies use 3)
+
 
 ## Slurm
 
@@ -141,11 +142,32 @@ When you login to SCC you will enter a login node. You should not run any costly
 
 ### Interactive session
 
+TODO
+
+```
+srun --x11 -c 12 -N 1 -p int --pty bash
+```
+
 ### Batch jobs
+
+TODO
 
 ## GUI & jupyter
 
-TODO
+SCC offers a graphical user interface via [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). To use it:
+- Set up x2go on your machine as described [here](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go)
+- Connect to one of the frontends, e.g. `gwdu101`. See the screenshot below for an example configuration.
+- This will open a terminal with an X session, which means that you can start applications with a graphical user interface from it.
+- You now have to options: 
+    - you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images).
+    - or [start an interactive job with x-forwarding](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#interactive-session) to run more expensive jobs that need a GUI.
+
+![image](https://user-images.githubusercontent.com/4263537/196112263-793d4837-5d16-4ea0-aa5b-b8c9ed7bd83b.png)
+
+The screenshot below shows an example: the x2go session is started on `gwdu101`, where I start an interactive slurm job with x-forwarding (which is then started on the host `dmp079`, but this is just a detail shown here to illustrate that our job is run on another node). In this interactive session the GUI application is started (in this case [napari](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#napari), after activating a conda environment where it is installed.)
+
+![image](https://user-images.githubusercontent.com/4263537/187244110-1be72352-a2d6-477f-b4cb-184d7c89d3a6.png)
+
 
 ## More information & help
 
@@ -156,16 +178,7 @@ If you want more information on the SCC system:
 If you have questions or run into issues:
 - ask in the group ;).
 - join the `#hpc-users` channel in rocket chat and ask there
-- or open a ticket with gwdg by writing an email to `hpc-support@gwdg.de`
-
-
-
-#### GUI
-
-For a graphical user interface on SCC you can use [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). First, set up x2go on your machine as described and connect to one of the frontends, e.g. `gwdu101`. This will open a terminal within an X session, which means that you can start graphical applications from it. You now have to options: you can either work directly on the frontend (this is shared with all other users of the cluster, so only do this if you do something that is cheap, like looking at images) or [start an interactive job](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue) with x-forwarding to run more computationally expensive jobs that need a GUI.
-
-The screenshot below shows an example: the x2go session is started on `gwdu101`, where I start an interactive slurm job with x-forwarding (which is then started on the host `dmp079`, but this is just a detail shown here to illustrate that our job is run on another machine, which now has dedicated computational resources for our job). In this interactive session I then start the GUI application (in this case [napari](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#napari), after activating a conda environment where it is installed.)
-![image](https://user-images.githubusercontent.com/4263537/187244110-1be72352-a2d6-477f-b4cb-184d7c89d3a6.png)
+- or open a ticket with GWDG by writing an email to `hpc-support@gwdg.de`
 
 
 <!----
