@@ -152,6 +152,8 @@ srun --x11 -c 12 -N 1 -p int --pty bash
 
 TODO
 
+TODO: advanced scripts for submitting gpu jobs and jupyter servers
+
 ## GUI & jupyter
 
 SCC offers a graphical user interface via [the x2go client](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:interactive_queue:x2go). To use it:
@@ -168,6 +170,25 @@ The screenshot below shows an example: the x2go session is started on `gwdu101`,
 
 ![image](https://user-images.githubusercontent.com/4263537/187244110-1be72352-a2d6-477f-b4cb-184d7c89d3a6.png)
 
+You can also run jupyter on SCC this way:
+1. Start x2go as described above.
+2. create a batch script that submits a job to start a jupyter server (you can also use [this python script](TODO), which takes care of selecting the correct conda environment etc.):
+```
+#! /bin/bash
+#SBATCH -p gpu
+#SBATCH -G gtx1080:1
+#SBATCH -c 8
+#SBATCH -t 300
+source activate myenv
+jupyter lab --ip=$(hostname -i) --no-browser
+```
+> Note that the script above asks for a gpu. If you don't need one just adapt it for a normal CPU job. And you will also have to change your environment name.
+
+3. Wait till the job is submitted (check via `$ squeue -u <USER>`).
+4. Once your job is running, check the job output (`$ cat slurm-<jobid>.out`, you can find the <jobid> via `squeue -u <USER>`). The output should look something like this.
+![image](https://user-images.githubusercontent.com/4263537/196117658-65f7d37c-edc2-42ab-9090-ce809160ac31.png)
+5. Start firefox via `$ firefox` (you can install it via `conda install firefox` in your conda environment in case it is not available yet).
+6. Go to the url from the job output (in our example output http://10.108.101.22:8888/lab) - this will bring you to jupyter. 
 
 ## More information & help
 
@@ -182,7 +203,6 @@ If you have questions or run into issues:
 
 
 <!----
-
 Old parts from this documentation that is currently not relevant:
 - using jupyter hub -> not useful because we only get K40 GPUs that don't support current pytorch.
 ---->
