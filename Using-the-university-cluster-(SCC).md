@@ -148,6 +148,7 @@ if [ -f "/scratch/projects/cca/software/mambaforge/etc/profile.d/mamba.sh" ]; th
     . "/scratch/projects/cca/software/mambaforge/etc/profile.d/mamba.sh"
 fi
 # <<< conda initialize <<<
+```
 This conda installation has the following shared environments installed:
 - `main`: python 3.10 environment that contains all dependencies for our ["usual" set-up](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-group-software-stack)
 
