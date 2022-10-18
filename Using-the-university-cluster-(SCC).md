@@ -18,15 +18,18 @@ After that you need to enter your ssh passphrase (see below for details).
 
 ### Step 0: Get a full GWDG account
 
-To access SCC you need to [activate your GWDG account](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:account_activation). How to do this depends on whether you are
-- an employee: write an email to hpc-support@gwdg.de and request that your account should be activated. Include your username in the email and use your university mail to write it.
-- a student: fill out [this form](https://lotus1.gwdg.de/gwdgdb/benutzer_input.nsf/Application?OpenForm). See the screenshot with some prefilled parts of the form below:
+To access SCC you need a full GWDG account. If you are an employee you have this already and can proceed directly to the account activation (Step 1). If you are a student you need to apply for it: fill out [this form](https://lotus1.gwdg.de/gwdgdb/benutzer_input.nsf/Application?OpenForm). See the screenshot below for a prefilled version of the form: 
 
 ![image](https://user-images.githubusercontent.com/4263537/196029836-a88f3e36-c76b-4e87-948c-b4639ed3b8cd.png)
 
-After you have applied for the account you will get your account details from a GWDG admin.
+After you have applied for the account you will get your account details from a GWDG admin. Note that it will have a different username than your student account.
 
-### Step 1: Upload your ssh key
+### Step 1: Activate your account for HPC
+
+You need to [activate your GWDG account for HPC](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:account_activation). To this end write to hpc-support@gwdg.de and request that your account should be activated for HPC. Include your username in the email and use your university mail to write it.
+> If you are a student and don't have your full GWDG account yet please go to step 0 first.
+
+### Step 2: Upload your ssh key
 
 The SCC can be accessed via [ssh](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh). If you want to connect to it from home you need to be in [the university VPN](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn).
 
@@ -165,7 +168,7 @@ Which of the three options to use depends on the kind of your project: if you on
 ## Slurm
 
 When you login to SCC you will enter a login node. You should not run any costly computation on it! Instead, computation should be submitted via [slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm). 
-Here we give just a short overview for the most important slurm commands for our purposes, for a more in-depth explanation please check out [the videos by GWDG that explain slurm in more detail](TODO).
+Here we give just a short overview for the most important slurm commands for our purposes, for a more in-depth explanation please check out [the videos by GWDG that explain slurm in more detail](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:courses:scc-introductory-course).
 
 ### Interactive session
 
@@ -255,6 +258,7 @@ jupyter lab --ip=$(hostname -i) --no-browser
 
 If you want more information on the SCC system:
 - check out the [user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start)
+- or watch [the introductory course by GWDG](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:courses:scc-introductory-course)
 - or watch the tutorial we held in one of the group seminars ([video](https://youtu.be/dGCZVaexMYI), [slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing))
 
 If you have questions or run into issues:
