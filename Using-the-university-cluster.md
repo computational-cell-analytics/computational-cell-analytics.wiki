@@ -131,7 +131,10 @@ While some of the basic software we need is available via the `module` command, 
 #### Conda/mamba installation from group folder
 
 2) Use the  conda/mamba installation available in the group folder: `/scratch/projects/cca/software/mambaforge/bin/conda` contains a shared conda installation for our group. 
-In order to use it you need to copy/paste the following code into your `~/.bashrc` file (and when you do this the first time also source it: `source ~/.bashrc`). 
+In order to use it you need to copy and paste the code below into your `~/.bashrc` file. If `~/.bashrc` does not exist yet you have to create it. After you have done this, run `source ~/.bashrc` for the changes to take effect.
+> The file `~/.bashrc` is a configuration file for your sell session. When you log into the cluster again it will be automatically sourced. See [this link](https://unix.stackexchange.com/questions/129143/what-is-the-purpose-of-bashrc-and-how-does-it-work) for details. 
+> Sometimes `~/.bashrc` is not sourced (it depends on [the kind of shell](https://unix.stackexchange.com/questions/129143/what-is-the-purpose-of-bashrc-and-how-does-it-work)). In this case, just run `source ~/.bashrc` again or add it to the script you want to execute.
+
 ```
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -157,7 +160,9 @@ This conda installation has the following shared environments installed:
 
 Please do not install any packages into these shared environments; this could interfere with what others are doing. If you need a new package that is not available, please do one of the following:
 - let me (Constantin) know and I can check if it can be installed
-- or create your own environment. Just check that the name you want does not exist yet.
+- or create your own conda environment within the shared installation.
+    - if you want to create an environment only you will use then prefix it with your username (e.g. `mamba create -n archit-mynewenv ...`)
+    - if you want to create an environment to be shared with others please add it to the list above and explain its purpose there. You will also need to set read and execute permissions for the environment (`chomd -R g+rx /scratch/projects/cca/software/mambaforge/envs/<ENV_NAME>`).
 
 #### Own Conda/mamba installation 
 
