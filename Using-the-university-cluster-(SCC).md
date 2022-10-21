@@ -153,7 +153,7 @@ fi
 # <<< conda initialize <<<
 ```
 This conda installation has the following shared environments installed:
-- `main`: python 3.10 environment that contains all dependencies for our ["usual" set-up](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-group-software-stack)
+- `main310`: python 3.9 environment that contains all dependencies for our ["usual" set-up](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-group-software-stack) (regarding the naming: should have been python 3.10, but conda didn't comply)
 
 Please do not install any packages into these shared environments; this could interfere with what others are doing. If you need a new package that is not available, please do one of the following:
 - let me (Constantin) know and I can check if it can be installed
