@@ -26,7 +26,7 @@ And if you want to refresh your math skills, check out [Essential Math for Data 
 - [Python & Libraries](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries)
   - [Our software stack](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-group-software-stack)
 - [Computational Resources](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources)
-    - [Using the university cluster](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC))
+    - [Using the university cluster](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster)
     - [Using the NHR cluster](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-NHR-cluster)
 
 ## Science
