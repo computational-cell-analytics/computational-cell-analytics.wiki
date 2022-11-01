@@ -23,7 +23,8 @@ TODO
 
 ### Editors & IDEs
 
-TODO explain some vim basics + remote execution for IDEs (links for pycharm, vscode)
+For editing small files on the cluster you can use `vim`, which runs directly in shell. You can find a [beginner guide for it here](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-vim-101-a-beginners-guide-to-vim).
+For proper development you should set up your IDE in remote development mode, see [the relevant links here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Software-&-Tools#editors--ides)
 
 <!--- some more things that could be added, but may be better suited for the SCC page
 TODO:
