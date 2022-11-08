@@ -134,6 +134,7 @@ While some of the basic software we need is available via the `module` command, 
 In order to use it you need to copy and paste the code below into your `~/.bashrc` file. If `~/.bashrc` does not exist yet you have to create it. After you have done this, run `source ~/.bashrc` for the changes to take effect.
 > The file `~/.bashrc` is a configuration file for your sell session. When you log into the cluster again it will be automatically sourced. See [this link](https://unix.stackexchange.com/questions/129143/what-is-the-purpose-of-bashrc-and-how-does-it-work) for details. 
 > Sometimes `~/.bashrc` is not sourced (it depends on [the kind of shell](https://unix.stackexchange.com/questions/129143/what-is-the-purpose-of-bashrc-and-how-does-it-work)). In this case, just run `source ~/.bashrc` again or add it to the script you want to execute.
+> If you don't have a .bashrc file yet, you can also copy the version from `/scratch1/projects/cca/software/.bashrc` to your home directory.
 
 ```
 # >>> conda initialize >>>
