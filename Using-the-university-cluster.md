@@ -260,6 +260,22 @@ jupyter lab --ip=$(hostname -i) --no-browser
 5. Start firefox via `$ firefox` (you can install it via `conda install firefox` in your conda environment in case it is not available yet).
 6. Go to the url from the job output (in our example output http://10.108.101.22:8888/lab) - this will bring you to jupyter. 
 
+## File transfer
+
+To transfer files from the cluster to your local machine and vice versa you can either use the command line tools [scp](https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/) or [rsync](https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories).
+For example, the following `scp` command could be used to transfer a folder `my_data` from your local machine to the folder `my_files` in your home directory on the cluster. The `-r` flag is needed to copy directories, and with `-i` you specify the location of your ssh keyfile.
+```
+$ scp -r -i ~/.ssh/id_rsa1 my_data archit@transfer-scc.gwdg.de:my_files/
+```
+> rsync is recommended for transferring large (numbers of) files, since it synchronizes the local and remote files, i.e. it can be restarted after a partial data transfer.
+
+Alternatively you can use `FileZilla`, which provides a graphical interface for transferring files. To use it follow these steps:
+1. Download [Filezilla](https://filezilla-project.org/)
+2. Open the application on your system, go to `File`, click on `Site Manager`, select `New site`, and add the following details to connect to the cluster.
+3. Select the 'Protocol' as `SFTP - SSH File Transfer Protocol`, type the 'Host' as `transfer-scc.gwdg.de`, select the 'Logon Type' as `Key File`, enter your username in 'User', and provide your path to your ssh key (e.g. `C:\Users\anwai\.ssh\id-rsa1.ppk`).
+4. Once all the details are in place, click on `Connect` and you'll now be connected to the transfer node of the cluster.
+5. You'll get redirected to the home page of the application. On the left half of the page is your local files and on the right is the cluster files. Access your folder, and start dragging and dropping your files to your desired local folder (and vice-versa).
+
 ## More information & help
 
 If you want more information on the SCC system:
