@@ -120,6 +120,16 @@ There is preinstalled software on SCC that can be explored and loaded using the 
 - `$ module spider gcc`
 - `$ module load gcc`
 
+You may want to load some modules by default, for example `gcc` (the default `gcc` compiler on the cluster nodes is very outdated and may lead to runtime incompatibilities). To do this, you can copy the following code into your `~/.bashrc` file (in this case loading the `gcc` and the `cmake` module):
+```
+# load modules if module load is available
+if command -v module load &> /dev/null
+then
+    module load gcc cmake
+fi
+```
+(the if statement will prevent that loading the rest of the bashrc fails in case the module command is not available.)
+
 ### conda / mamba
 
 While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are three different options for setting up conda/mamba on SCC:
