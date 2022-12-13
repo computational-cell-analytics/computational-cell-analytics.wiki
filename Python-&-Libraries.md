@@ -24,11 +24,18 @@ For more details on how to use conda/mamba, check out [the conda tutorial](https
 
 # Python Libraries
 
-https://jni.github.io/using-python-for-science/book-intro.html
+We use python for most data analysis tasks, from arranging data on disk, to data preprocessing, to training deep learning models.
+You should have good knowledge of python, its standard libraries and the most important python data science libraries, in particular `numpy` and `matplotlib`.
+There are many online resources available for improving your python skills. In particular recommended are:
+- [Python Tutorial: for basics of python](https://www.pythontutorial.net/)
+- [Python Data Science Handbook: for numpy, pandas and matplotlib](https://jakevdp.github.io/PythonDataScienceHandbook/)
 
-## Essential Libraries
+<!--- Juan's book is still WIP
+- https://jni.github.io/using-python-for-science/book-intro.html
+--->
 
 ## Deep Learning
 
 ## Napari
 
+## Other libraries
