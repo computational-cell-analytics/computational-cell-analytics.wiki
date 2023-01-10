@@ -138,6 +138,7 @@ While some of the basic software we need is available via the `module` command, 
 
 1) Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
 
+<!--- Commented out because this is causing issues with file permissions
 #### Conda/mamba installation from group folder
 
 2) Use the  conda/mamba installation available in the group folder: `/scratch/projects/cca/software/mambaforge/bin/conda` contains a shared conda installation for our group. 
@@ -174,12 +175,13 @@ Please do not install any packages into these shared environments; this could in
 - or create your own conda environment within the shared installation.
     - if you want to create an environment only you will use then prefix it with your username (e.g. `mamba create -n archit-mynewenv ...`)
     - if you want to create an environment to be shared with others please add it to the list above and explain its purpose there. You will also need to set read and execute permissions for the environment (`chomd -R g+rx /scratch/projects/cca/software/mambaforge/envs/<ENV_NAME>`).
+--->
 
 #### Own Conda/mamba installation 
 
-3) Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is recommended to set this up in your scratch folder to avoid running out of disk space.
+2) Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is best to set this up in your scratch folder to avoid running out of disk space.
 
-Which of the three options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1) If you follow the "typical" computation patterns in the group based around pytorch use 2) If you need many other custom dependencies use 3)
+Which of the two options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1) if you need different environments with large dependencies (e.g. pytorch) use option 2).
 
 ## Slurm
 
