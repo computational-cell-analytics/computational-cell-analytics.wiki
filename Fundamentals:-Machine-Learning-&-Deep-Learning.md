@@ -90,12 +90,13 @@ More recently, methods that use weak-and-strong augmentations for the pseudo-lab
 
 ### Weakly supervised learning
 
-Another option is weakly-supervised learning. Here, the idea is to use a form of labels that is cheaper to obtain to train the model. The type of weak labels that are applicable depends on the task, examples are: 
-- [hashtags (instagram) for image classification](https://arxiv.org/abs/2201.08371)
-- [points, image tags, bounding boxes without class label for object detection](https://arxiv.org/abs/2203.16089)
-- [bounding boxes for instance segmentation](https://arxiv.org/abs/1603.07485)
+The goal of weakly-supervised learning is to use a cheaper form of labels for training. For example, it is much easier to generate bounding box annotations compared to detailed instance masks. So an example for a weak learning strategy for instance segmentation is a method that can be trained from bounding boxes. 
 
-The exact approaches also differ considerable depending on the task and type of weak labels.
+Naturally, the type of weak labels and the required method design depend on the task. Some examples are: 
+- [OmniDETR: uses points, image tags and bounding boxes without class label for object detection](https://arxiv.org/abs/2203.16089)
+- [SPOCO: uses sparse instance mask annotations for instance segmentation](https://arxiv.org/abs/2103.14572)
+- [using bounding boxes for instance segmentation](https://arxiv.org/abs/1603.07485)
+- [using instagram hashtags as labels for image classification](https://arxiv.org/abs/2201.08371)
 
 ### Self-supervised learning
 
