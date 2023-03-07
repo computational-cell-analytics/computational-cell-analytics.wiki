@@ -1,4 +1,4 @@
-The main programming language we use for our research is python. Below you find an overview on how to install python, manage python environments and install packages, as well as an overview of the most important libraries for our research.
+The main programming language we use for our research is python. Below you find an overview on how to install python, manage python environments and install packages, as well as an overview of the most important libraries for our research. A more comprehensive overview of python for scientific computing for students in Goettingen is also available from the Gipp Lab [here](https://gipplab.org/students-corner/wiki/). (You need a Goettingen student mail address to register.)
 
 # Installing python: Conda, Pip & Co
 
