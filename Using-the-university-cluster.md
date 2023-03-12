@@ -5,7 +5,7 @@ Here, we will cover the most important topics for working with SCC in our group:
 - [Using the filesystems](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-#data-storage--filesystems)
 - [Setting up and using software](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#software)
 - [Job submission via slurm](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#slurm)
-- [Using GUIs & jupyter](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#gui--jupyter)
+- [Using GUIs & jupyter](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#gui--jupyter)
 - [How to find more information and get help](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#more-information--help)
 
 ## Access SCC
