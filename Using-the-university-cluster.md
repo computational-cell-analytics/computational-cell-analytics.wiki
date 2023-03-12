@@ -1,7 +1,7 @@
 The university cluster (SCC) is available to all university employees (and students after requesting access). It offers CPU and GPU resources as well as data storage. You can also find more information in the [general user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start).
 
 Here, we will cover the most important topics for working with SCC in our group:
-- [Accessing SCC](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc)
+- [Accessing SCC](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#access-scc)
 - [Using the filesystems](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-#data-storage--filesystems)
 - [Setting up and using software](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#software)
 - [Job submission via slurm](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#slurm)
