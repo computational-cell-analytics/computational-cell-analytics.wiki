@@ -2,7 +2,7 @@ The university cluster (SCC) is available to all university employees (and stude
 
 Here, we will cover the most important topics for working with SCC in our group:
 - [Accessing SCC](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#access-scc)
-- [Using the filesystems](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-#data-storage--filesystems)
+- [Using the filesystems](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#data-storage--filesystems)
 - [Setting up and using software](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#software)
 - [Job submission via slurm](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#slurm)
 - [Using GUIs & jupyter](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#gui--jupyter)
