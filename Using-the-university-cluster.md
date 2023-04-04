@@ -153,7 +153,7 @@ After following these steps your conda/mamba installation on the cluster is avai
 
 #### Conda installation from module 
 
-1) Use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is stored, so you cannot install additional dependencies into it.It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has limited disk space.
+Alternatively, you can use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is static; you cannot install additional dependencies into it. It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has very limited disc space; that's why using your own conda environment is recommended for most projects.
 
 <!--- Commented out because this is causing issues with file permissions
 #### Conda/mamba installation from group folder
