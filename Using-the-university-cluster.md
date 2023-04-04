@@ -132,7 +132,24 @@ fi
 
 ### conda / mamba
 
-While some of the basic software we need is available via the `module` command, most of our applications will require more custom software, in particular python libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are three different options for setting up conda/mamba on SCC:
+While some software we need is available via the `module` command, most of our applications will require custom python environments with libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are two different options for setting up conda/mamba on SCC, either by setting up your own installation, or using the conda installation provided by `module load`. For most projects it is best to set up your own installation, the conda from `module load` should only be used in small projects that don't need large python environments.
+
+#### Own Conda/mamba installation 
+
+You can set up your own conda installation on the cluster, similar to how this can be done on your own PC. It is recommended to set up a `mambaforge` installation, which installs a conda environment which already has mamba installed. Remember: mamba is a replacement of the conda command that offers the same functionality but is faster, see [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for details.
+
+To install it on the cluster follow these steps:
+- Log into a shell on the cluster.
+- Download the installer via `$ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh`
+- Start the installer via `$ bash Mambaforge-Linux-x86_64.sh`
+- Accept the license.
+- IMPORTANT: choose a directory in your scratch folder for installation, e.g. `/scratch/users/<USER>/mambaforge`. The available disc space in your home directory is not sufficient for large environments. See also the first screenshot below.
+- At the end of the installation type in `yes`, so that the configuration to use this conda installation by default is written to your `.bashrc`. See the second screenshot below.
+
+![image](https://user-images.githubusercontent.com/4263537/229808080-eb349d63-2ad0-40e1-929c-95492897e1fe.png)
+![image](https://user-images.githubusercontent.com/4263537/229808559-960284ae-5a44-4c7c-8e56-d90946b7e12d.png)
+
+After following these steps your conda/mamba installation on the cluster is available. It will be automatically activated when you get a new shell on the cluster (if not: you can activate it by sourcing your `.bashrc` file: `$ source ~/.bashrc`).
 
 #### Conda installation from module 
 
@@ -176,12 +193,6 @@ Please do not install any packages into these shared environments; this could in
     - if you want to create an environment only you will use then prefix it with your username (e.g. `mamba create -n archit-mynewenv ...`)
     - if you want to create an environment to be shared with others please add it to the list above and explain its purpose there. You will also need to set read and execute permissions for the environment (`chomd -R g+rx /scratch/projects/cca/software/mambaforge/envs/<ENV_NAME>`).
 --->
-
-#### Own Conda/mamba installation 
-
-2) Set up your own mamba installation, following [these instructions](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-mambaforge). It is best to set this up in your scratch folder to avoid running out of disk space.
-
-Which of the two options to use depends on the kind of your project: if you only need a single fixed environment without custom dependencies use option 1) if you need different environments with large dependencies (e.g. pytorch) use option 2).
 
 ## Slurm
 
