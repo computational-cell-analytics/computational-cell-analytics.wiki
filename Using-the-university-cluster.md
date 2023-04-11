@@ -151,6 +151,8 @@ To install it on the cluster follow these steps:
 
 After following these steps your conda/mamba installation on the cluster is available. It will be automatically activated when you get a new shell on the cluster (if not: you can activate it by sourcing your `.bashrc` file: `$ source ~/.bashrc`).
 
+Once you have conda/mamba installed you can create your own environments, e.g. following the steps outlined [here](https://github.com/computational-cell-analytics/computational-cell-analytics/tree/main/environments). 
+
 #### Conda installation from module 
 
 Alternatively, you can use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is static; you cannot install additional dependencies into it. It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has very limited disc space; that's why using your own conda environment is recommended for most projects.
