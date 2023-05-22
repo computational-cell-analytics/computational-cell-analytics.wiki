@@ -1,7 +1,7 @@
 # University Resources
 
 We mainly use the computational resources provided by the university through [GWDG](https://www.gwdg.de/). In order to get access to them you need a GWDG account, which you will get when joining the university as a student / employee. There are two different resources from the university:
-- The university cluster (SCC) is the main computational resource of the university. You can find the information on how to access and use it [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)).
+- The university cluster (SCC) is the main computational resource of the university. You can find the information on how to access and use it [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster).
 - The NHR cluster: we will get access to it from beginning 2023. [More information.](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-NHR-cluster)  
 
 ## Cluster & Slurm
