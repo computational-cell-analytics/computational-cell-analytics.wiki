@@ -24,11 +24,12 @@ then you can submit jobs to the different GPU queues via slurm (very similar to 
 ## TODO things to explain
 
 - glogin9.hlrn.de has access to both scratches
-   - `scratch`: the scratch for the A100
-   - `scractch-emmy`: 'the usual scratch'
+   - `scratch`: symlink of `scratch-grete`
+   - `scratch-grete`: the scratch for the A100
+   - `scractch-emmy`: the usual scratch for emmy cluster
 - conda installation on `scratch`
 - gpu queues: (below is outdated)
-   - `gpu-testing`: A100s with 40 GB and 14 day limit
-   - `grete`: A100s with 40 GB and 2 day limit
-   - `grete-mig10g`: A100s with 10 GB and 2 day limit (<- this will be the pre-emptable queue)
+   - `grete`: request for entire A100 nodes with 4 GPUs per node (40 GB each) and 2 day limit
+   - `grete:shared`: request for individual A100s with 40 GB and 2 day limit
+   - `grete:interactive`: request for interactive jobs on A100s with 10 GB / 20 GB splits and 2 day limit (<- this will be the pre-emptable queue using `grete:preemptible`)
 - copying data from `scc` to `emmy`
