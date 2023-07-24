@@ -38,6 +38,6 @@ Then you can copy data, for example with `scp`, like this:
 - Login to `glogin9.hlrn.de`
 - Go where you want to transfer the files (via `cd`)
 - Transfer the folder via `scp`:
-   - `scp - <SSH_KEY> -r <GWDG_USER>@transfer-scc.gwdg.de:<PATH/ON/SCC> .`
+   - `scp -i <SSH_KEY> -r <GWDG_USER>@transfer-scc.gwdg.de:<PATH/ON/SCC> .`
    - `scp -i ~/.ssh/id_rsa_hlrn -r pape41@transfer-scc.gwdg.de:/scratch/projects/cca/data/livecell/LiveCELL .
 ` (an example command for my user)
