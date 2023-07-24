@@ -1,4 +1,5 @@
-NHR / HLRN offers a cluster to the german research community. It offers significantly more resources than the university cluster (SCC), currently it has about 180 Nvidia A100s installed (and more are coming). In order to get access to the system you need to apply for a NHR account (see the next section). 
+NHR / HLRN offers a cluster to the german research community. It offers significantly more resources than the university cluster (SCC), currently it has about 180 Nvidia A100s installed (and more are coming). In order to get access to the system you need to apply for a NHR account (see the next section).
+The NHR / HLRN cluster has several parts, for our purposes the relevant one is **Grete**, which contains the GPUs.
 
 More information on NHR/HLRN can be found [here](https://www.gwdg.de/web/guest/hpc-on-campus/hlrn) and in [the NHR documentation](https://www.hlrn.de/doc/display/PUB/Usage+Guide).
 
@@ -13,23 +14,30 @@ After submitting your application online:
 
 Once your account is activated you will need to generate ssh keys and can then access the cluster. Please follow the instructions [here](https://www.hlrn.de/doc/display/PUB/SSH+Login) for this.
 
+## Software installation
+
+You should set up your own `mamba` installation in your scratch directory, following the [steps explained here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#own-condamamba-installation).
+
 ## Using GPUs
 
-You should login to the node `glogin9.hlrn.de`:
+Login to the node `glogin9.hlrn.de` to connect to Grete:
 ```
 $ ssh <USERNAME>@glogin9.hlrn.de
 ```
-then you can submit jobs to the different GPU queues via slurm (very similar to how it works on the university cluster).
+then you can submit jobs to the different GPU queues via slurm, similar to how it works on SCC.
+The details on different GPU queues and how to request them via slurm are explained [here in the HLRN Documentation](https://www.hlrn.de/doc/display/PUB/GPU+Usage).
 
-## TODO things to explain
+## Filetransfer
 
-- glogin9.hlrn.de has access to both scratches
-   - `scratch`: symlink of `scratch-grete`
-   - `scratch-grete`: the scratch for the A100
-   - `scractch-emmy`: the usual scratch for emmy cluster
-- conda installation on `scratch`
-- gpu queues: (below is outdated)
-   - `grete`: request for entire A100 nodes with 4 GPUs per node (40 GB each) and 2 day limit
-   - `grete:shared`: request for individual A100s with 40 GB and 2 day limit
-   - `grete:interactive`: request for interactive jobs on A100s with 10 GB / 20 GB splits and 2 day limit (<- this will be the pre-emptable queue using `grete:preemptible`)
-- copying data from `scc` to `emmy`
+You can transfer files from your own laptop similar to how files are transferred to SCC, see [for details here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#file-transfer).
+
+In addition, you can directly transfer files from SCC to Grete via `scp` or `rsync`. 
+For this, you first need to generate a ssh key on Grete and add it to your GWDG account, see [the section `Data Transfer Between Emmy (Göttingen) And The GWDG SCC`](https://www.hlrn.de/doc/display/PUB/Data+Transfer) for details.
+
+Then you can copy data, for example with `scp`, like this:
+- Login to `glogin9.hlrn.de`
+- Go where you want to transfer the files (via `cd`)
+- Transfer the folder via `scp`:
+   - `scp - <SSH_KEY> -r <GWDG_USER>@transfer-scc.gwdg.de:<PATH/ON/SCC> .`
+   - `scp -i ~/.ssh/id_rsa_hlrn -r pape41@transfer-scc.gwdg.de:/scratch/projects/cca/data/livecell/LiveCELL .
+` (an example command for my user)
