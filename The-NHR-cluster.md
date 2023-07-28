@@ -14,6 +14,10 @@ After submitting your application online:
 
 Once your account is activated you will need to generate ssh keys and can then access the cluster. Please follow the instructions [here](https://www.hlrn.de/doc/display/PUB/SSH+Login) for this.
 
+Before you start using this cluster:
+- familiarize yourself with [the documentation on GPU usage](https://www.hlrn.de/doc/display/PUB/GPU+Usage)
+- **And use the node glogin9.hlrn.de for accessing the cluster. It's the only login node with proper access to GPUs.**
+
 ## Software installation
 
 You should set up your own `mamba` installation in your scratch directory, following the [steps explained here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#own-condamamba-installation).
