@@ -22,15 +22,6 @@ Before you start using this cluster:
 
 You should set up your own `mamba` installation in your scratch directory, following the [steps explained here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#own-condamamba-installation).
 
-## Using GPUs
-
-Login to the node `glogin9.hlrn.de` to connect to Grete:
-```
-$ ssh <USERNAME>@glogin9.hlrn.de
-```
-then you can submit jobs to the different GPU queues via slurm, similar to how it works on SCC.
-The details on different GPU queues and how to request them via slurm are explained [here in the HLRN Documentation](https://www.hlrn.de/doc/display/PUB/GPU+Usage).
-
 ## Filetransfer
 
 You can transfer files from your own laptop similar to how files are transferred to SCC, see [for details here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#file-transfer).
@@ -45,3 +36,25 @@ Then you can copy data, for example with `scp`, like this:
    - `scp -i <SSH_KEY> -r <GWDG_USER>@transfer-scc.gwdg.de:<PATH/ON/SCC> .`
    - `scp -i ~/.ssh/id_rsa_hlrn -r pape41@transfer-scc.gwdg.de:/scratch/projects/cca/data/livecell/LiveCELL .
 ` (an example command for my user)
+
+## Using GPUs
+
+Login to the node `glogin9.hlrn.de` to connect to Grete:
+```
+$ ssh <USERNAME>@glogin9.hlrn.de
+```
+then you can submit jobs to the different GPU queues via slurm, similar to how it works on SCC.
+The details on different GPU queues and how to request them via slurm are explained [here in the HLRN Documentation](https://www.hlrn.de/doc/display/PUB/GPU+Usage).
+
+Brief intro to "Grete" GPU partitions:
+1. Submit jobs to `grete:shared` partition (using `-p grete:shared`), which expect one GPU (the available choices are i) `A100`, ii) `V100`)
+2. Submit jobs to `grete` partition (using `-p grete`), which expect *multiple GPUs* (the available choice is `A100`)
+3. Run interactive jobs on `grete:interactive` partition (using `-p grete:interactive`), which provides:
+    1. 10GB splits of A100 (request it using `-G 2g.10gb:1`)
+    2. 20GB splits of A100 (request this using `-G 3g.20gb:1`)
+    3. full V100s (of 32GB) (request this using `-G V100:1`)
+
+Tips:
+- If the queue is big for A100s on Grete (check the queue using `squeue -p <PARTITION_NAME>` or `squeue -u <USERNAME>` / `squeue --me` for your jobs) (check the GPU availability on specific partitions using `sinfo -p <PARTITION_NAME>`), you could easily switch to point 3 from above (requesting jobs on the interactive queue) or point 1.ii. (requesting for V100s)
+
+
