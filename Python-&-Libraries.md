@@ -36,6 +36,25 @@ There are many online resources available for improving your python skills. In p
 
 ## Deep Learning
 
+We use [PyTorch](https://pytorch.org/) as the main library for deep learning. For segmentation and classification tasks (in bioimage analysis) the library [torch_em](https://github.com/constantinpape/torch-em) developed by me implements most important functionality. See also [the group software stack](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-group-software-stack).
+
+### mmdetection
+
+Another important task in deep learning is object detection. The two most popular libraries for this are [detectron2](https://github.com/facebookresearch/detectron2) and [mmdetection](https://github.com/open-mmlab/mmdetection).
+We recommend using `mmdetection`, which is more flexible than `detectron2`.
+
+To set up `mmdetection` on our cluster follow these steps (assuming that you use `mamba`):
+1. create conda environment: `mamba create –-name <NAME> python=3.8 -y`
+2. activate the environment: `mamba activate <NAME>`
+3. install pytorch and cuda: `mamba install pytorch=*=*cuda* torchvision -c pytorch`
+4. install mmdetection and dependencies: `pip install -U openmim`
+5. `mim install mmengine`
+6. `mim install "mmcv-lite>=2.0.0rc1"`
+7. `mim install mmdet`
+
 ## Napari
+
+napari is a python based image viewer that is specifically designed for multidimensional data and microscopy.
+You can find instructions for how to install and use it here: https://napari.org/stable/.
 
 ## Other libraries
