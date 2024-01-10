@@ -52,6 +52,16 @@ To set up `mmdetection` on our cluster follow these steps (assuming that you use
 6. `mim install "mmcv-lite>=2.0.0rc1"`
 7. `mim install mmdet`
 
+### Things you should know about `mmdetection`
+
+1. Be aware of different `mmdet` versions! Different versions require different config file styles. Make sure you use `mmdet 3.x`(or the lastest) and get the respective config file from git `mmdet/configs`
+2. Object detection with `mmdet` cannot handle “empty” annotations during training. If you have images/video frames with no annotations/objects, remove them from the annotation file. 
+3. You can build and install `mmdet` via `openmim`, which is recommended. That is okay and easier in the beginning. The downside is that you need to download config files and checkpoints (of pre-trained networks) in advance and store them somewhere in your `/scratch/usr/$NAME` directory because our GPUs do not have internet access. 
+4. If you want to customize a config because, for example, you train on a custom dataset, create a new config, such as “my_config.py”, store it in your home/work/… directory and inherit the *primary* config file from your scratch directory. With that, you can make sure that you don’t touch the primary config, but overwrite specific keys. 
+5. Primary files can be found in `mmdetection/configs/_base_/models` on mmdetection Git.
+
+
+
 ## Napari
 
 napari is a python based image viewer that is specifically designed for multidimensional data and microscopy.
