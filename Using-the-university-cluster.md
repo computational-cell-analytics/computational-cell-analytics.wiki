@@ -18,31 +18,32 @@ After that you need to enter your ssh passphrase (see below for details).
 
 ### Step 0: Get a full GWDG account
 
-To access SCC you need a full GWDG account. If you are an employee you have this already and can proceed directly to the account activation (Step 1). If you are a student you need to apply for it: fill out [this form](https://lotus1.gwdg.de/gwdgdb/benutzer_input.nsf/Application?OpenForm). See the screenshot below for a prefilled version of the form: 
+Here is a link for the [Cluster Overview](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html) at GWDG.
 
-![image](https://user-images.githubusercontent.com/4263537/196029836-a88f3e36-c76b-4e87-948c-b4639ed3b8cd.png)
-
-After you have applied for the account you will get your account details from a GWDG admin. Note that it will have a different username than your student account.
+To access SCC you need a full GWDG account. If you are an employee you have this already and can proceed directly to the account activation (Step 1). If you are a student you need to apply for it: check out the [documentation](https://docs.hpc.gwdg.de/getting_started/getting_an_account/index.html#scientific-compute-cluster-scc) for details.
 
 ### Step 1: Activate your account for HPC
 
-You need to [activate your GWDG account for HPC](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:account_activation). To this end write to hpc-support@gwdg.de and request that your account should be activated for HPC. Include your username in the email and use your university mail to write it.
-> If you are a student and don't have your full GWDG account yet please go to step 0 first.
+You need to [activate your GWDG account for HPC](https://docs.hpc.gwdg.de/getting_started/getting_an_account/index.html#scientific-compute-cluster-scc). To this end write to `hpc-support@gwdg.de` and request that your account should be activated for HPC. Include your username and associated email address in the email and use your university mail to write it.
+> **If you are a student and don't have your full GWDG account yet, please go to step 0 first.**
 
-### Step 2: Upload your ssh key
+### Step 2: Upload your SSH key
 
-The SCC can be accessed via [ssh](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh). If you want to connect to it from home you need to be in [the university VPN](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn).
+SCC can be accessed via [ssh](https://docs.hpc.gwdg.de/getting_started/connecting/index.html). If you want to connect to it from home you need to be in [the university VPN](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn). If you are in the office, connecting via `GuestOnCampus` / `eduroam` should be fine (preferably LAN for optimal connection)
 
 Before you can access SCC you need to upload your public ssh key:
-1. generate a ssh key using the command `$ ssh-keygen -t rsa -b 2048 -f <KEY_FILE>`. Here's an example for this on windows:
-```
+1. Generate a ssh rsa key using the command `$ ssh-keygen -t rsa -b 2048 -f <KEY_FILE>`. Here's an example for this on Windows:
+
+```bash
 Microsoft Windows [Version 10.0.22621.521]
 (c) Microsoft Corporation. All rights reserved.
 
 C:\Users\anwai> ssh-keygen -t rsa -b 2048 -f .ssh/id-rsa
 ```
+
 > Press Enter
-```
+
+```bash
 Generating public/private rsa key pair.
 Enter passphrase (empty for no passphrase): 
 Enter same passphrase again:
@@ -63,20 +64,32 @@ The key's randomart image is:
 |+...+Eo          |
 +----[SHA256]-----+
 ```
-> What is the passphrase? It's a password you will need to unlock your ssh key. It's best to choose a short password; you will need to enter it when accessing SCC via ssh.
+> What is the passphrase? - It's a password you will need to unlock your ssh key. It's best to choose a short password; you will need to enter it when accessing SCC via ssh.
+
 > After the command ran successfully it will create your private key file <KEY_FILE> and the corresponding public key <KEY_FILE>.pub. You should only share the public key, never the private one!
+
 > Note: make sure the root level folder where you store the key files exists. For example if you enter `-i .ssh/id_rsa` make sure the `.ssh` folder exists.
-2. [Upload the key to your GWDG Account](https://www.gwdg.de/my-account). Log in with your account credentials, scroll down to `Other Settings` and click "edit". Now add the public key:
-> Open <KEY_FILE>.pub with a text editor and copy the entire text. It should look like `ssh rsa *****...`. Paste it in the online form
+
+2. [Upload the key](https://docs.hpc.gwdg.de/getting_started/connecting/upload_ssh_key/index.html) to your [GWDG Account](https://www.gwdg.de/my-account). Log in with your account credentials, scroll down to `Security` -> `SSH Public Keys` and click "Add SSH Public Key". Now add the public key:
+
+> Open <KEY_FILE>.pub with a text editor and copy the entire text. It should look like `ssh rsa *****...`. Paste it in the online form.
+
 3. Now you can connect to the system via ssh: `$ ssh -i <KEY_FILE> <USER>@login-mdc.hpc.gwdg.de`. For example:
-```
+
+```bash
 C:\Users\anwai> ssh -i .ssh/id-rsa archit@login-mdc.hpc.gwdg.de
 ```
-4. Enter your passphrase. Then you will have access to a shell on the cluster.
+
+4. To establish your connection, you will be requested to enter your passphrase. After entering it, you will have access to a shell on the login node of the cluster.
+
+Tips:
+- Create `config` files for efficient SSH connections [examples](https://docs.hpc.gwdg.de/getting_started/connecting/configuring_ssh/index.html)
+- Details on logging into different login nodes [example scripts](https://docs.hpc.gwdg.de/getting_started/connecting/login_nodes_and_example_commands/index.html)
+
 
 Troubleshooting: if any of the steps above don't work:
-- make sure you are in the university network (either you are on campus or [connected via vpn](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn))
-- read [the documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh) especially [the common problems](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:connect_with_ssh:common_problems).
+- Make sure you are in the University Network (either you are on campus or [connected via vpn](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster-(SCC)#access-scc-from-home-via-vpn))
+- Read [the documentation](https://docs.hpc.gwdg.de/index.html) especially [the common problems regarding SSH](https://docs.hpc.gwdg.de/getting_started/connecting/ssh_troubleshooting/index.html) and some [FAQ on SSH](https://docs.hpc.gwdg.de/getting_started/connecting/ssh_faq/index.html).
 
 ### Access SCC from home via VPN
 
@@ -101,7 +114,7 @@ The general recommendation for using these filesystems and locations is:
 - use your scratch folder for storing data and temporary data that is produced during computations. (A side-note: the SCC mentions `scratch1` and `scratch2`; we are only interested in `scratch1` and `scratch2` will hopefully disappear soon.)
 - use the group scratch folder to access and store common data that should be available to others in the group. Note that you need to be in the `cca` group to have access to it. If you are not yet please let me (Constantin) know so that I can prompt GWDG to add you to it.
 
-For datatransfer to and from SCC you can use `scp` or `rsync` (`rsync` is recommended for transferring large files since it can recover from interrupted connections). See [this link](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:transfer_data) for more information.
+For datatransfer to and from SCC you can use `scp` or `rsync` (`rsync` is recommended for transferring large files since it can recover from interrupted connections). See [this link](https://docs.hpc.gwdg.de/usage_guide/data_transfer/index.html) for more information.
 If you want to add new data to the group folder (`/scratch/projects/cca`) please follow the existing folder hierarchy and document the data that you're adding: there's a root folder for different kinds of data, currently:
 - `data`: for "actual" data, e.g. datasets for deep learning experiments.
 - `networks`: for deep learning models, in particular model checkpoints.
@@ -143,7 +156,7 @@ To install it on the cluster follow these steps:
 - Download the installer via `$ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh`
 - Start the installer via `$ bash Mambaforge-Linux-x86_64.sh`
 - Accept the license.
-- IMPORTANT: choose a directory in your scratch folder for installation, e.g. `/scratch/users/<USER>/mambaforge`. The available disc space in your home directory is not sufficient for large environments. See also the first screenshot below.
+- **IMPORTANT**: choose a directory in your scratch folder for installation, e.g. `/scratch/users/<USER>/mambaforge`. The available disc space in your home directory is not sufficient for large environments. See also the first screenshot below.
 - At the end of the installation type in `yes`, so that the configuration to use this conda installation by default is written to your `.bashrc`. See the second screenshot below.
 
 ![image](https://user-images.githubusercontent.com/4263537/229808080-eb349d63-2ad0-40e1-929c-95492897e1fe.png)
@@ -198,23 +211,28 @@ Please do not install any packages into these shared environments; this could in
 
 ## Slurm
 
-When you login to SCC you will enter a login node. You should not run any costly computation on it! Instead, computation should be submitted via [slurm](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm). 
+When you login to SCC you will enter a login node. You should not run any costly computation on it! Instead, computation should be submitted via [slurm](https://docs.hpc.gwdg.de/usage_guide/slurm/index.html). 
 Here we give just a short overview for the most important slurm commands for our purposes, for a more in-depth explanation please check out [the videos by GWDG that explain slurm in more detail](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:courses:scc-introductory-course).
 
 ### Interactive session
 
 You can get an interactive session, this means a shell on one of the compute nodes, with the following command:
 tion_services:high_performance_computing:running_jobs_slurm)
-```
+
+```bash
 srun -c 12 -N 1 -p int --pty bash
 ```
+
 Here, with `-p int` you request that your job is put on the interactive queue, which means it will get scheduled faster, and `--pty bash` requests for a shell. The other options specify your requested resources; please refer to the [documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:running_jobs_slurm) for details.
 
 If you instead want an interactive session with a GPU, run the following command:
+
 ```
 srun -p gpu -G 1 -N 1 --pty bash
 ```
+
 with `-p gpu` you submit the job to the GPU queue, and `-G 1` requests one GPU. If you want a specific gpu, for example a V100, use the following command:
+
 ```
 srun -p gpu -G v100:1 --pty bash
 ```
@@ -222,6 +240,7 @@ srun -p gpu -G v100:1 --pty bash
 ### Batch jobs
 
 You can also use slurm to submit batch jobs. Batch jobs are defined in a script and are submitted using the `sbatch` command. For example, the `train.sbatch` script:
+
 ```
 #! /bin/bash
 #SBATCH -c 8
@@ -229,9 +248,11 @@ You can also use slurm to submit batch jobs. Batch jobs are defined in a script 
 #SBATCH -p gpu
 #SBATCH -t 720
 #SBATCH -G v100:1
+
 source activate my-env
 python run_training.py
 ```
+
 defines a job for training a neural network. It consists of the slurm configuration that are marked by the `#SBATCH` comments and use the same parameters as `srun`. After the configurations the actual commands that should be run by the job are listed, in this case activating a conda environment and running the python training script.
 
 You submit the job by running `$ sbatch train.sbatch`. Once it's submitted, you can check the status of your job(s) by running `$ squeue -u <USER>`. After the job has started its output will be written to the file `slurm-<JOBID>.out`. You can find the job id in the `squeue` command.
@@ -241,13 +262,14 @@ You submit the job by running `$ sbatch train.sbatch`. Once it's submitted, you 
 The following GPUs are currently available on SCC:
 ```
 v100    : Tesla V100-PCIE-32GB
+rtx5000 : Nvidia Quadro RTX5000
 gtx1080 : GeForce GTX 1080
 gtx980  : GeForce GTX 980
 k40     : Nvidia Tesla K40
 ```
 > so to request a V100 gpu you need to use the `-G v100:1`, for a GTX1080 `-G gtx108:1` and so on.
 
-For our purposes the V100s and GTX1080s are the most useful GPUs. For a full overview of the available hardware on SCC check [this link](https://www.gwdg.de/web/guest/hpc-on-campus/scc).
+For our purposes the V100s, RTX5000s and GTX1080s are the most useful GPUs. For a full overview of the available hardware on SCC, check the following links for [CPU partitions](https://docs.hpc.gwdg.de/compute_partitions/cpu_partitions/index.html) and [GPU partitions](https://docs.hpc.gwdg.de/compute_partitions/gpu_partitions/index.html).
 
 ## GUI & jupyter
 
@@ -274,6 +296,7 @@ You can also run jupyter on SCC this way:
 #SBATCH -G gtx1080:1
 #SBATCH -c 8
 #SBATCH -t 300
+
 source activate myenv
 jupyter lab --ip=$(hostname -i) --no-browser
 ```
@@ -304,9 +327,10 @@ Alternatively you can use `FileZilla`, which provides a graphical interface for 
 ## More information & help
 
 If you want more information on the SCC system:
-- check out the [user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start)
+- here is the **OLD** version of the [user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start)
+- here is the **LATEST** version of the [user documentation](https://docs.hpc.gwdg.de/index.html)
 - or watch [the introductory course by GWDG](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:courses:scc-introductory-course)
-- or watch the tutorial we held in one of the group seminars ([video](https://youtu.be/dGCZVaexMYI), [slides](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing))
+- or watch the tutorial we held in one of the group seminars ([video](https://youtu.be/dGCZVaexMYI), [slides-1](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing), [slides-2](https://docs.google.com/presentation/d/1I_mP4EH9xSZ9uJIM7eF07WlJfF9ZILOIrDJY6fB4FaA/edit?usp=sharing))
 
 If you have questions or run into issues:
 - ask in the group ;).
