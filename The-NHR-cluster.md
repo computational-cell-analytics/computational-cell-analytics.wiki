@@ -1,4 +1,4 @@
-NHR / HLRN offers a cluster to the german research community. It offers significantly more resources than the university cluster (SCC), currently it has about 180 Nvidia A100s installed (and more are coming). In order to get access to the system you need to apply for a NHR account (see the next section).
+NHR / HLRN offers a cluster to the german research community. It offers significantly more resources than the university cluster (SCC), currently it has about ~200 Nvidia A100s installed (and more are coming). In order to get access to the system you need to apply for a NHR account (see the next section).
 The NHR / HLRN cluster has several parts, for our purposes the relevant one is **Grete**, which contains the GPUs.
 
 More information on NHR/HLRN can be found [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html) and in [the GWDG HPC documentation](https://docs.hpc.gwdg.de/index.html).
