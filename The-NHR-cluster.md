@@ -62,6 +62,20 @@ Brief intro to the "Grete" GPU partitions:
 Tips:
 - If the queue is big for A100s on Grete (check the queue using `squeue -p <PARTITION_NAME>` or `squeue -u <USERNAME>` / `squeue --me` for your jobs) (check the GPU availability on specific partitions using `sinfo -p <PARTITION_NAME>`), you could easily switch to point 3 from above (requesting jobs on the interactive queue) or point 1.ii. (requesting for V100s)
 - The maximum limit of the amount of nodes per user is set to 20, crossing that would show a status of `QOSMaxNodePerUserLimit`
+- Create ssh configuration for connecting to different login nodes. Below mentioned is an example for different login nodes:
+```
+Host grete  # for GPU nodes at NHR Goettingen
+  Hostname glogin-gpu.hpc.gwdg.de
+  IdentityFile /home/anwai/.ssh/id_rsa_hlrn
+  User nimanwai
+  Ciphers aes256-gcm@openssh.com
+
+Host emmy  # for CPU nodes at NHR Goettingen (`/scratch-grete` is visible)
+  Hostname glogin-p3.hpc.gwdg.de
+  IdentityFile /home/anwai/.ssh/id_rsa_hlrn
+  User nimanwai
+  Ciphers aes256-gcm@openssh.com
+```
 
 ## Common Issues
 - The home storage memory is limited to 40GB (`/home/<USERNAME>/`). It might happens that VSCode might not let you access the entry node but it works with the terminal. There is a high chance that your home directory is over the soft / hard limit (you can check it using `hlrnquota`). Try cleaning it up and the VSCode login should be working back again.
