@@ -1,4 +1,4 @@
-The university cluster (SCC) is available to all university employees (and students after requesting access). It offers CPU and GPU resources as well as data storage. You can also find more information in the [general user documentation](https://docs.gwdg.de/doku.php?id=en:services:application_services:high_performance_computing:start).
+The university cluster (SCC) is available to all university employees (and students after requesting access). It offers CPU and GPU resources as well as data storage. You can also find more information in the [GWDG HPC documentation portal](https://docs.hpc.gwdg.de/index.html).
 
 Here, we will cover the most important topics for working with SCC in our group:
 - [Accessing SCC](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#access-scc)
