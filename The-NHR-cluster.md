@@ -1,7 +1,7 @@
 NHR / HLRN offers a cluster to the german research community. It offers significantly more resources than the university cluster (SCC), currently it has about 180 Nvidia A100s installed (and more are coming). In order to get access to the system you need to apply for a NHR account (see the next section).
 The NHR / HLRN cluster has several parts, for our purposes the relevant one is **Grete**, which contains the GPUs.
 
-More information on NHR/HLRN can be found [here](https://www.gwdg.de/web/guest/hpc-on-campus/hlrn) and in [the NHR documentation](https://www.hlrn.de/doc/display/PUB/Usage+Guide).
+More information on NHR/HLRN can be found [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html) and in [the GWDG HPC documentation](https://docs.hpc.gwdg.de/index.html).
 
 ## Apply for a NHR Account
 
@@ -12,10 +12,10 @@ After submitting your application online:
 - you then need to send this document to Berlin (details are described in it)
 - and your account will be activated in 1-2 weeks
 
-Once your account is activated you will need to generate ssh keys and can then access the cluster. Please follow the instructions [here](https://www.hlrn.de/doc/display/PUB/SSH+Login) for this.
+Once your account is activated you will need to generate ssh keys and can then access the cluster. Please follow the instructions [here](https://docs.hpc.gwdg.de/getting_started/connecting/index.html) for this.
 
 Before you start using this cluster:
-- familiarize yourself with [the documentation on GPU usage](https://www.hlrn.de/doc/display/PUB/GPU+Usage)
+- familiarize yourself with [the documentation on cluster overview](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html)
 - **And use the node glogin9.hlrn.de for accessing the cluster. It's the only login node with proper access to GPUs.**
 
 ## Software installation
@@ -27,11 +27,11 @@ You should set up your own `mamba` installation in your scratch directory, follo
 You can transfer files from your own laptop similar to how files are transferred to SCC, see [for details here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#file-transfer).
 
 In addition, you can directly transfer files from SCC to Grete via `scp` or `rsync`. 
-For this, you first need to generate a ssh key on Grete and add it to your GWDG account, see [the section `Data Transfer Between Emmy (Göttingen) And The GWDG SCC`](https://www.hlrn.de/doc/display/PUB/Data+Transfer) for details.
+For this, you first need to generate a ssh key on Grete and add it to your GWDG account, see [the section `Data Transfer Between Emmy (Göttingen) And The GWDG SCC`](https://docs.hpc.gwdg.de/usage_guide/data_transfer/index.html) for details.
 
 Then you can copy data, for example with `scp`, like this:
-- Login to `glogin9.hlrn.de`
-- Go where you want to transfer the files (via `cd`)
+- Login to `glogin-gpu.hpc.gwdg.de`
+- Access the directory where you want to transfer the files (via `cd`)
 - Transfer the folder via `scp`:
    - `scp -i <SSH_KEY> -r <GWDG_USER>@transfer-scc.gwdg.de:<PATH/ON/SCC> .`
    - `scp -i ~/.ssh/id_rsa_hlrn -r pape41@transfer-scc.gwdg.de:/scratch/projects/cca/data/livecell/LiveCELL .
@@ -39,14 +39,19 @@ Then you can copy data, for example with `scp`, like this:
 
 ## Using GPUs
 
-Login to the node `glogin9.hlrn.de` to connect to Grete:
+Login to the node `glogin-gpu.hpc.gwdg.de` to connect to Grete:
+- OPTIONAL: you can choose to login to a specific `/scratch-grete` accessible node as well, simply replace "glogin-gpu" with `glogin9` / `glogin10` (Grete login nodes) or `glogin-p3` (i.e. `glogin[11-13]` - Emmy Phase-3 nodes)
+
 ```
-$ ssh <USERNAME>@glogin9.hlrn.de
+$ ssh <USERNAME>@glogin-gpu.hpc.gwdg.de -i <RSA_KEY_PATH>
 ```
 then you can submit jobs to the different GPU queues via slurm, similar to how it works on SCC.
-The details on different GPU queues and how to request them via slurm are explained [here in the HLRN Documentation](https://www.hlrn.de/doc/display/PUB/GPU+Usage).
+The details on different partition queues and how to request them via slurm are explained at:
+- [CPU partitions](https://docs.hpc.gwdg.de/compute_partitions/cpu_partitions/index.html)
+- [GPU partitions](https://docs.hpc.gwdg.de/compute_partitions/gpu_partitions/index.html)
+- [Slurm-related information](https://docs.hpc.gwdg.de/usage_guide/slurm/index.html)
 
-Brief intro to "Grete" GPU partitions:
+Brief intro to the "Grete" GPU partitions:
 1. Submit jobs to `grete:shared` partition (using `-p grete:shared`), which expect one GPU (the available choices are i) `A100`, ii) `V100`)
 2. Submit jobs to `grete` partition (using `-p grete`), which expect *multiple GPUs* (the available choice is `A100`)
 3. Run interactive jobs on `grete:interactive` partition (using `-p grete:interactive`), which provides:
@@ -60,4 +65,3 @@ Tips:
 
 ## Common Issues
 - The home storage memory is limited to 40GB (`/home/<USERNAME>/`). It might happens that VSCode might not let you access the entry node but it works with the terminal. There is a high chance that your home directory is over the soft / hard limit (you can check it using `hlrnquota`). Try cleaning it up and the VSCode login should be working back again.
-
