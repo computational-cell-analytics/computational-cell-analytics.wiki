@@ -84,6 +84,24 @@ C:\Users\anwai> ssh -i .ssh/id-rsa archit@login-mdc.hpc.gwdg.de
 
 Tips:
 - Create `config` files for efficient SSH connections [examples](https://docs.hpc.gwdg.de/getting_started/connecting/configuring_ssh/index.html)
+    - Below mentioned is an example configuration for SCC:
+    ```
+    Host gwdg-login
+      HostName login.gwdg.de
+      User archit
+      IdentityFile ~/.ssh/id-rsa
+      Ciphers aes256-gcm@openssh.com
+
+    Host hpc-gwdg
+      HostName gwdu101
+      User archit
+      IdentityFile ~/.ssh/id-rsa
+      IdentitiesOnly yes
+      PubKeyAuthentication yes
+      ProxyJump gwdg-login
+      Ciphers aes256-gcm@openssh.com
+    ```
+
 - Details on logging into different login nodes [example scripts](https://docs.hpc.gwdg.de/getting_started/connecting/login_nodes_and_example_commands/index.html)
 
 
