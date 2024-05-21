@@ -65,3 +65,14 @@ Tips:
 
 ## Common Issues
 - The home storage memory is limited to 40GB (`/home/<USERNAME>/`). It might happens that VSCode might not let you access the entry node but it works with the terminal. There is a high chance that your home directory is over the soft / hard limit (you can check it using `hlrnquota`). Try cleaning it up and the VSCode login should be working back again.
+
+## More Information:
+If you want more information on the HLRN system:
+- here is the link to the [HLRN website](https://hlrn.de/)
+- here is the link to the [NHR Goettingen website](https://docs.hpc.gwdg.de/index.html)
+- or watch the tutorial we held in one of the group seminars ([video](https://youtu.be/dGCZVaexMYI), [slide-1](https://docs.google.com/presentation/d/1e3K-MBQFDJ0_N3XzMPzeiSvuTr6N7HhG9K8sYG_MmpU/edit?usp=sharing), [slide-2](https://docs.google.com/presentation/d/1I_mP4EH9xSZ9uJIM7eF07WlJfF9ZILOIrDJY6fB4FaA/edit?usp=sharing))
+
+If you have questions or run into issues:
+- ask in the group ;).
+- join the `#hpc-users` channel in rocket chat and ask there
+- or open a ticket with GWDG by writing an email to `nhr-support@gwdg.de`
