@@ -1,4 +1,5 @@
 The university cluster (SCC) is available to all university employees (and students after requesting access). It offers CPU and GPU resources as well as data storage. You can also find more information in the [GWDG HPC documentation portal](https://docs.hpc.gwdg.de/index.html).
+You can find a general overview of the compute cluster infrastructure in Goettingen [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
 
 Here, we will cover the most important topics for working with SCC in our group:
 - [Accessing SCC](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#access-scc)
@@ -16,16 +17,11 @@ C:\Users\anwai> ssh -i .ssh/id-rsa archit@login-mdc.hpc.gwdg.de
 ```
 After that you need to enter your ssh passphrase (see below for details).
 
-### Step 0: Get a full GWDG account
+### Step 1: HPC Account
 
-Here is a link for the [Cluster Overview](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html) at GWDG.
-
-To access SCC you need a full GWDG account. If you are an employee you have this already and can proceed directly to the account activation (Step 1). If you are a student you need to apply for it: check out the [documentation](https://docs.hpc.gwdg.de/getting_started/getting_an_account/index.html#scientific-compute-cluster-scc) for details.
-
-### Step 1: Activate your account for HPC
-
-You need to [activate your GWDG account for HPC](https://docs.hpc.gwdg.de/getting_started/getting_an_account/index.html#scientific-compute-cluster-scc). To this end write to `hpc-support@gwdg.de` and request that your account should be activated for HPC. Include your username and associated email address in the email and use your university mail to write it.
-> **If you are a student and don't have your full GWDG account yet, please go to step 0 first.**
+If you are an employee you can access the SCC cluster with your regular GWDG account. You just need to write an e-mail to hpc@gwdg.de asking to activate your account and then can follow the next steps.
+If you are a student you will need a special project account to access the SCC. For this you also need to write an e-mail to hpc@gwdg.de with a short description of your project, the institute you will work at (= Institute for Computer Science) and put me (Constantin) in cc.
+See the [GWDG documentation](https://docs.hpc.gwdg.de/getting_started/getting_an_account/index.html#scientific-compute-cluster-scc) for further details on the account activation.
 
 ### Step 2: Upload your SSH key
 
