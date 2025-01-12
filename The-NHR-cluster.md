@@ -1,22 +1,17 @@
-NHR / HLRN offers a cluster to the german research community. It offers significantly more resources than the university cluster (SCC), currently it has about ~200 Nvidia A100s installed (and more are coming). In order to get access to the system you need to apply for a NHR account (see the next section).
+NHR / HLRN offers a cluster to the German research community. It offers significantly more resources than the university cluster (SCC), currently it has about 400 Nvidia A100s and 40 H100s installed (and more are coming).
 The NHR / HLRN cluster has several parts, for our purposes the relevant one is **Grete**, which contains the GPUs.
 
-More information on NHR/HLRN can be found [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html) and in [the GWDG HPC documentation](https://docs.hpc.gwdg.de/index.html).
+More information on NHR/HLRN can be found [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
 
-## Apply for a NHR Account
+## Getting a NHR account
 
-I have prepared slides to explain the application procedure. You can find them [here](https://docs.google.com/presentation/d/1h4g4t__ZDw8fJIpGdg3d4UO_intBaUUwy_ZcBBD2n0Q/edit?usp=sharing).
-After submitting your application online:
-- you will get an email with a document
-- please print the document and bring it to me so that I can sign and stamp it
-- you then need to send this document to Berlin (details are described in it)
-- and your account will be activated in 1-2 weeks
-
-Once your account is activated you will need to generate ssh keys and can then access the cluster. Please follow the instructions [here](https://docs.hpc.gwdg.de/getting_started/connecting/index.html) for this.
+I can add you to the NHR cluster via the project portal. I just need to know the e-mail address of your GWDG account (e.g. `@stud.uni-goettingen.de` or `@uni-goettingen.de`).
+Then you will get an e-mail with the details about your account for the cluster.
 
 Before you start using this cluster:
-- familiarize yourself with [the documentation on cluster overview](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html)
-- **And use the node glogin9.hlrn.de for accessing the cluster. It's the only login node with proper access to GPUs.**
+- check the [starting guide in the GWDG docu](https://docs.hpc.gwdg.de/start_here/index.html) to learn how to connect to the cluster.
+- familiarize yourself with [the documentation](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
+- **Uuse the node glogin9.hlrn.de or glogin10.hrln.de for accessing the cluster. These login nodes have access to the GPU partitions.**
 
 ## Software installation
 
