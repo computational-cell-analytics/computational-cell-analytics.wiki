@@ -163,7 +163,7 @@ While some software we need is available via the `module` command, most of our a
 
 #### Own Conda/mamba installation 
 
-You can set up your own conda installation on the cluster, similar to how this can be done on your own PC. It is recommended to set up a `mambaforge` installation, which installs a conda environment which already has mamba installed. Remember: mamba is a replacement of the conda command that offers the same functionality but is faster, see [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for details.
+You can set up your own conda installation on the cluster, similar to how this can be done on your own PC. It is recommended to either set up a `mambaforge` installation (further instructions below) or a [micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html) installation. Both install a conda environment with mamba installed. Remember: mamba is a replacement of the conda command that offers the same functionality but is faster, see [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for details.
 
 To install it on the cluster follow these steps:
 - Log into a shell on the cluster.
