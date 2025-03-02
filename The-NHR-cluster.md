@@ -1,7 +1,7 @@
-NHR / HLRN offers a cluster to the German research community. It offers significantly more resources than the university cluster (SCC), currently it has about 400 Nvidia A100s and 40 H100s installed (and more are coming).
-The NHR / HLRN cluster has several parts, for our purposes the relevant one is **Grete**, which contains the GPUs.
+NHR is a cluster available to the northern German research community. It offers significantly more resources than the university cluster (SCC), currently it has about 400 Nvidia A100s and 40 H100s installed (and more are coming).
+The NHR cluster has several parts, for our purposes the relevant one is **Grete**, which contains the GPUs.
 
-More information on NHR/HLRN can be found [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
+More information on NHR can be found [here](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
 
 ## Getting a NHR account
 
@@ -11,11 +11,11 @@ Then you will get an e-mail with the details about your account for the cluster.
 Before you start using this cluster:
 - check the [starting guide in the GWDG docu](https://docs.hpc.gwdg.de/start_here/index.html) to learn how to connect to the cluster.
 - familiarize yourself with [the documentation](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
-- **Uuse the node glogin9.hlrn.de or glogin10.hrln.de for accessing the cluster. These login nodes have access to the GPU partitions.**
+- **Use the node glogin9.hlrn.de or glogin10.hrln.de for accessing the cluster. These login nodes have access to the GPU partitions.**
 
 ## Software installation
 
-You should set up your own `mamba` installation in your scratch directory, following the [steps explained here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#own-condamamba-installation).
+You should set up your own `micromamba` installation in your scratch directory, following the [steps explained here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster#micromamba-installation).
 
 ## Filetransfer
 
