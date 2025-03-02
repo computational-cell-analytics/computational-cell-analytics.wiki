@@ -95,6 +95,7 @@ Tips:
       ProxyJump gwdg-login
       Ciphers aes256-gcm@openssh.com
     ```
+    > This makes connecting via ssh easier. All you need to then do via your terminal is: `ssh hpc-gwdg`
 
 - Details on logging into different login nodes [example scripts](https://docs.hpc.gwdg.de/getting_started/connecting/login_nodes_and_example_commands/index.html)
 
@@ -164,9 +165,11 @@ While some software we need is available via the `module` command, most of our p
 We recommend to install `micromamba` on the cluster. It is a very lightweight implementation equivalent to conda.
 You can follow the installation instructions [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html#linux-and-macos).
 
+> Remember to install `micromamba` in your working directory on `/scratch`.
+
 #### Conda installation from module 
 
-Alternatively, you can use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is static; you cannot install additional dependencies into it. It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has very limited disc space; that's why using your own conda environment is recommended for most projects.
+Alternatively, you can use the conda installation that is available via `module`. You can activate it via `$ module load anaconda3`. You can then use the `base` environment via `source activate base` (note that `conda activate` does not work, you always need to use `source activate` to activate environments in this set-up). The `base` environment is static; you cannot install additional dependencies into it. It has some dependencies installed, but key ones are missing (e.g. pytorch). You can create new environments and install packages into them. Note that new environments will be stored in the `Home` filesystem, which only has very limited disk space; that's why using your own conda environment is recommended for most projects.
 
 <!--- Commented out because this is causing issues with file permissions
 #### Conda/mamba installation from group folder
@@ -259,13 +262,13 @@ You submit the job by running `$ sbatch train.sbatch`. Once it's submitted, you 
 
 The following GPUs are currently available on SCC:
 ```
-v100    : Tesla V100-PCIE-32GB
-rtx5000 : Nvidia Quadro RTX5000
-gtx1080 : GeForce GTX 1080
-gtx980  : GeForce GTX 980
-k40     : Nvidia Tesla K40
+V100    : Tesla V100-PCIE-32GB
+RTX5000 : Nvidia Quadro RTX5000
+GTX1080 : GeForce GTX 1080
+GTX980  : GeForce GTX 980
+K40     : Nvidia Tesla K40
 ```
-> so to request a V100 gpu you need to use the `-G v100:1`, for a GTX1080 `-G gtx108:1` and so on.
+> so to request a V100 gpu you need to use the `-G V100:1`, for a GTX1080 `-G GTX1080:1` and so on.
 
 For our purposes the V100s, RTX5000s and GTX1080s are the most useful GPUs. For a full overview of the available hardware on SCC, check the following links for [CPU partitions](https://docs.hpc.gwdg.de/compute_partitions/cpu_partitions/index.html) and [GPU partitions](https://docs.hpc.gwdg.de/compute_partitions/gpu_partitions/index.html).
 
@@ -332,9 +335,8 @@ If you want more information on the SCC system:
 
 If you have questions or run into issues:
 - ask in the group ;).
-- join the `#hpc-users` channel in rocket chat and ask there
+- join the `#hpc-users` channel in Matrix and ask there.
 - or open a ticket with GWDG by writing an email to `hpc-support@gwdg.de`
-
 
 <!----
 Old parts from this documentation that is currently not relevant:
