@@ -19,9 +19,7 @@ After that you need to enter your ssh passphrase (see below for details).
 
 ### Step 1: HPC Account
 
-If you are an employee you can access the SCC cluster with your regular GWDG account. You just need to write an e-mail to hpc@gwdg.de asking to activate your account and then can follow the next steps.
-If you are a student you will need a special project account to access the SCC. For this you also need to write an e-mail to hpc@gwdg.de with a short description of your project, the institute you will work at (= Institute for Computer Science) and put me (Constantin) in cc.
-See the [GWDG documentation](https://docs.hpc.gwdg.de/getting_started/getting_an_account/index.html#scientific-compute-cluster-scc) for further details on the account activation.
+To get an account on SCC connected with our research group, please let me know your university e-mail address. I can then add you to our group and you will get an e-mail with your account details for SCC.
 
 ### Step 2: Upload your SSH key
 
@@ -159,26 +157,12 @@ fi
 
 ### conda / mamba
 
-While some software we need is available via the `module` command, most of our applications will require custom python environments with libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are two different options for setting up conda/mamba on SCC, either by setting up your own installation, or using the conda installation provided by `module load`. For most projects it is best to set up your own installation, the conda from `module load` should only be used in small projects that don't need large python environments.
+While some software we need is available via the `module` command, most of our projects require a custom python environment with libraries for data processing and deep learning. Hence, we use conda/mamba to manage environments and install dependencies. See [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for a general overview of conda and mamba. There are two different options for setting up conda/mamba on SCC, either by setting up your own installation, or using the conda installation provided by `module load`. For most projects it is best to set up your own installation, the conda from `module load` should only be used in small projects that don't need large python environments.
 
-#### Own Conda/mamba installation 
+#### Micromamba installation
 
-You can set up your own conda installation on the cluster, similar to how this can be done on your own PC. It is recommended to either set up a `mambaforge` installation (further instructions below) or a [micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html) installation. Both install a conda environment with mamba installed. Remember: mamba is a replacement of the conda command that offers the same functionality but is faster, see [here](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Python-&-Libraries#installing-python-conda-pip--co) for details.
-
-To install it on the cluster follow these steps:
-- Log into a shell on the cluster.
-- Download the installer via `$ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh`
-- Start the installer via `$ bash Mambaforge-Linux-x86_64.sh`
-- Accept the license.
-- **IMPORTANT**: choose a directory in your scratch folder for installation, e.g. `/scratch/users/<USER>/mambaforge`. The available disc space in your home directory is not sufficient for large environments. See also the first screenshot below.
-- At the end of the installation type in `yes`, so that the configuration to use this conda installation by default is written to your `.bashrc`. See the second screenshot below.
-
-![image](https://user-images.githubusercontent.com/4263537/229808080-eb349d63-2ad0-40e1-929c-95492897e1fe.png)
-![image](https://user-images.githubusercontent.com/4263537/229808559-960284ae-5a44-4c7c-8e56-d90946b7e12d.png)
-
-After following these steps your conda/mamba installation on the cluster is available. It will be automatically activated when you get a new shell on the cluster (if not: you can activate it by sourcing your `.bashrc` file: `$ source ~/.bashrc`).
-
-Once you have conda/mamba installed you can create your own environments, e.g. following the steps outlined [here](https://github.com/computational-cell-analytics/computational-cell-analytics/tree/main/environments). 
+We recommend to install `micromamba` on the cluster. It is a very lightweight implementation equivalent to conda.
+You can follow the installation instructions [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html#linux-and-macos).
 
 #### Conda installation from module 
 
