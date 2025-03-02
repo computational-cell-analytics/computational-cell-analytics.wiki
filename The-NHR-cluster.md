@@ -11,7 +11,7 @@ Then you will get an e-mail with the details about your account for the cluster.
 Before you start using this cluster:
 - check the [starting guide in the GWDG docu](https://docs.hpc.gwdg.de/start_here/index.html) to learn how to connect to the cluster.
 - familiarize yourself with [the documentation](https://docs.hpc.gwdg.de/getting_started/cluster_overview/index.html).
-- **Use the node glogin9.hlrn.de or glogin10.hrln.de for accessing the cluster. These login nodes have access to the GPU partitions.**
+- **Use the node `glogin-gpu.hpc.gwdg.de` (access specific login nodes via `glogin9.hpc.gwdg.de` or `glogin10.hpc.gwdg.de`) for accessing the cluster. These login nodes have access to the GPU partitions.**
 
 ## Software installation
 
@@ -47,8 +47,9 @@ The details on different partition queues and how to request them via slurm are 
 - [Slurm-related information](https://docs.hpc.gwdg.de/usage_guide/slurm/index.html)
 
 Brief intro to the "Grete" GPU partitions:
-1. Submit jobs to `grete:shared` partition (using `-p grete:shared`), which expect one GPU (the available choices are i) `A100`, ii) `V100`)
-2. Submit jobs to `grete` partition (using `-p grete`), which expect *multiple GPUs* (the available choice is `A100`)
+1. Submit jobs to `grete:shared` partition (using `-p grete:shared`), which fetches one GPU (the available choices are i) `A100` (40GB), ii) `A100` (80GB)
+2. Submit jobs to `grete-h100:shared` partition (using `-p grete-h100:shared`), which fetches one GPU, i.e. `H100` (94GB)
+3. Submit jobs to `grete` / `grete-h100` partition (using `-p grete` / `-p grete-h100`), which fetches *multiple GPUs* (the available choice are `A100` on `grete`, and `H100` on `grete-h100`)
 3. Run interactive jobs on `grete:interactive` partition (using `-p grete:interactive`), which provides:
     1. 10GB splits of A100 (request it using `-G 2g.10gb:1`)
     2. 20GB splits of A100 (request this using `-G 3g.20gb:1`)
@@ -58,6 +59,7 @@ Tips:
 - If the queue is big for A100s on Grete (check the queue using `squeue -p <PARTITION_NAME>` or `squeue -u <USERNAME>` / `squeue --me` for your jobs) (check the GPU availability on specific partitions using `sinfo -p <PARTITION_NAME>`), you could easily switch to point 3 from above (requesting jobs on the interactive queue) or point 1.ii. (requesting for V100s)
 - The maximum limit of the amount of nodes per user is set to 20, crossing that would show a status of `QOSMaxNodePerUserLimit`
 - Create ssh configuration for connecting to different login nodes. Below mentioned is an example for different login nodes:
+
 ```
 Host grete  # for GPU nodes at NHR Goettingen
   Hostname glogin-gpu.hpc.gwdg.de
@@ -83,5 +85,5 @@ If you want more information on the HLRN system:
 
 If you have questions or run into issues:
 - ask in the group ;).
-- join the `#hpc-users` channel in rocket chat and ask there
+- join the `#hpc-users` channel in Matrix and ask there
 - or open a ticket with GWDG by writing an email to `nhr-support@gwdg.de`
