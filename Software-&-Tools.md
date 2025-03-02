@@ -14,15 +14,15 @@ For more secure mehthods: https://stackoverflow.com/questions/35942754/how-can-i
 
 ## Editors & IDEs
 
-We mostly use python and I recommend to use the [PyCharm](https://www.jetbrains.com/pycharm/) IDE to write python programs. It has [a good tutorial](https://www.jetbrains.com/help/pycharm/quick-start-guide.html) and you can also [apply for an educational license](https://www.jetbrains.com/community/education/#students) to use the advanced features of the pro version for free.
+We mostly use python and we recommend to use the [VSCode](https://code.visualstudio.com/) IDE to write python programs. It has great [basic](https://code.visualstudio.com/docs/introvideos/basics) and [starter guide tutorials](https://code.visualstudio.com/docs/getstarted/getting-started) and is open-source with a wide community support.
 
-For other languages I would also recommend the IDEs from jetbrains: [CLion](https://www.jetbrains.com/clion/) for C++ and [intelliJ](https://www.jetbrains.com/idea/) for Java. Another good choice for your IDE is [vscode](https://code.visualstudio.com/). If you prefer a more barebones and customizable editor, [vim](https://www.vim.org/) is probably your tool of choice; it's also the editor I use, but unless you have some experience with it already I would always recommend to use an IDE!
+For other languages I would also recommend the IDEs from jetbrains: [CLion](https://www.jetbrains.com/clion/) for C++ and [intelliJ](https://www.jetbrains.com/idea/) for Java. Another good choice for your IDE is [PyCharm](https://www.jetbrains.com/pycharm/). It has [a good tutorial](https://www.jetbrains.com/help/pycharm/quick-start-guide.html) and you can also [apply for an educational license](https://www.jetbrains.com/community/education/#students) to use the advanced features of the pro version for free. If you prefer a more barebones and customizable editor, [vim](https://www.vim.org/) is probably your tool of choice; it's also the editor I use, but unless you have some experience with it already I would always recommend to use an IDE!
 
 Since we will mainly use the university cluster for development it helps a lot to set up your IDE for remote development:
+- [Remote development in VSCode](https://code.visualstudio.com/docs/remote/ssh) 
 - [Remote development in PyCharm](https://www.jetbrains.com/help/pycharm/remote-development-starting-page.html)
-- [Remote development in vscode](https://code.visualstudio.com/docs/remote/ssh) 
 
-## jupyter notebok
+## Jupyter Notebook
 
 [jupyter notebook](https://jupyter.org/) offers a convenient solution to run python code in an interactive fashion in the browser. It is especially well suited for data exploration or prototyping. You can either run jupyter notebooks on your local machine, use [google colab](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#google-colab), which offers a free GPU for Deep Learning applications, or [on computational resources offered by the Uni](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources#jupyter--gui).
 
@@ -67,6 +67,8 @@ Furthermore, napari can be used as a library in python and is very useful for an
 ## Data Formats
 
 TODO
+
+### Bioformats
 
 ### Tif
 
