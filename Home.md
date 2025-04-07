@@ -28,6 +28,7 @@ And if you want to refresh your math skills, check out [Essential Math for Data 
 - [Computational Resources](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Computational-Resources)
     - [Using the university cluster](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Using-the-university-cluster)
     - [Using the NHR cluster](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/The-NHR-cluster)
+    - [Access to the clusters with a virtual desktop](https://github.com/computational-cell-analytics/computational-cell-analytics/wiki/Virtual-Destop-@-GWDG)
 
 ## Science
 
