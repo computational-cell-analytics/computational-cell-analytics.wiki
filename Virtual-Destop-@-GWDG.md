@@ -2,6 +2,8 @@ GWDG now offers a virtual desktop solution, that let's you use a linux desktop w
 
 This system is still quite new, so not everything may work as expected. If you run into any issues, please report them in the group channel on matrix (`CCA`), or directly in the `hpc` channel.
 
+You can find the GWDG documentation for this service [here](https://docs.hpc.gwdg.de/services/jupyterhub/index.html).
+
 # Access to a virtual desktop
 
 1. Visit [https://jupyter.hpc.gwdg.de](https://jupyter.hpc.gwdg.de).
@@ -24,7 +26,7 @@ If you have chosen an account of a NHR project you can access NHR file systems, 
 
 On NHR, you have access to your regular home directory, as well as to `/mnt/vast-nhr`. For example, this contains shared data for the `nim00007` project at `/mnt/vast-nhr/projects/data/nim00007`. The other data access is not consistent between `CPU` and `GPU` desktops:
 - On a `CPU` desktop you have access to `/scratch-grete` and `/scratch-emmy` (and the corresponding locations `/mnt/lustre-grete`, `/mnt/lustre-emmy`) as usual.
-- On a `GPU` desktop you don't have access to these shares and can only access data in your home directory or `/mnt/vast-nhr`. (I have asked GWDG if this can be fixed).
+- On a `GPU` desktop you don't have access to these shares and can only access data in your home directory or `/mnt/vast-nhr`. (I have talked to GWDG and this will be fixed eventually / out data organization on the cluster will be updated).
 
 If you have a conda / (micro)mamba set-up on one of the fileshares you have access to, then you can directly use it. Otherwise you could set up [micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html) for an environment with visualization software (napari) in your home directory. [Fiji](https://imagej.net/software/fiji/downloads) also runs on the desktop, just download it to your home directory and use it as you would use it on your own desktop.
 
@@ -38,4 +40,8 @@ Here is the list of known issues and how to fix them.
 This is most likely due to some inconsistent settings stored in your browser cache.
 In this case, please make sure to clear your browser cache or use a private window. This should fix the issue.
 
-2. Copy-paste does not work between your laptop and the virtual desktop. This is a known issue and I am currently not aware of a way to fix it (there is a button `Remote Clipboard` that should address the issue, but it doesn't do anything for me). For now, I suggest you open up Firefox in the virtual desktop and then use it to copy paste commands etc. in there.
+2. Copy-paste does not directly work between your laptop and the virtual desktop. You can use the `Remote Clipboard` button on the top right for this. However, this button only works after reloading the page with the virtual desktop in your browser. (Don't worry, it will go back to the same state as before). Then, you can copy and paste text back and forth via the field that pops up when pressing `Remote Clipboard`.
+
+# Creating your own HPC Desktops
+
+It is also possible to build a custom configuration for the HPC Desktop, e.g. we could create a version which has important software installed already. The original recipes for docker/singularity are locate at `/sw/viz/jupyterhub-nhr/juypter-containers/`. Further details are available [here](https://docs.hpc.gwdg.de/services/jupyterhub/create-own-juypterhpc-container/index.html).
