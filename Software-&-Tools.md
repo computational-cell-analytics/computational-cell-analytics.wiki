@@ -63,6 +63,11 @@ The goal of [napari](https://napari.org/stable/) is to become a general purpose 
 
 Furthermore, napari can be used as a library in python and is very useful for any visualisation purposes because it is a very versatile and easy to use visualisation tool, which has been sorely lacking in the python ecosystem.
 
+## Coding agents
+### Open source coding agents
+One of the most popular ones it [opencode](https://opencode.ai/) (installation instructions provided on website). You will need an API Key connect to a provider that hosts models e.g. anthropic, google, openai. 
+GWDG also provides such an API. You can get API keys to use open weights models via its [SAIA service](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html). A list of currently available models and how to get an API key for SAIA is described on the website.
+You will need to configure the API key and the models on first launch of opencode.
 
 ## Data Formats
 
