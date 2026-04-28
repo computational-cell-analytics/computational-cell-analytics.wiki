@@ -64,6 +64,12 @@ The goal of [napari](https://napari.org/stable/) is to become a general purpose 
 Furthermore, napari can be used as a library in python and is very useful for any visualisation purposes because it is a very versatile and easy to use visualisation tool, which has been sorely lacking in the python ecosystem.
 
 ## Coding Agents
+
+### Claude Code
+Installing Claude Code using the CLI install script as stated on [Claude Quickstart](https://code.claude.com/docs/en/quickstart). To connect via an account that is linked to a subscription, you need to be added to the Team account. Run `claude` in the terminal (on the cluster on a compute node with internet connection), then select theme, and log in via account. 
+Next, you need to verify your account via the internet browser and may also copy a specific verification code to claude. 
+Remember to run `claude` always on a compute node with internet connection on the cluster!
+
 ### Open Source Coding Agents
 One of the most popular open source coding agents is [opencode](https://opencode.ai/) (installation instructions provided on website). 
 To connect the agent to a provider that hosts models e.g. Anthropic, Google, OpenAI or GWDG, you will need an API key.
