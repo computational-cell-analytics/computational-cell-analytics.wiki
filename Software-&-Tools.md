@@ -73,8 +73,38 @@ Remember to run `claude` always on a compute node with internet connection on th
 ### Open Source Coding Agents
 One of the most popular open source coding agents is [opencode](https://opencode.ai/) (installation instructions provided on website). 
 To connect the agent to a provider that hosts models e.g. Anthropic, Google, OpenAI or GWDG, you will need an API key.
-GWDG also provides different models via an API. You can get API keys to use these open weights models via its [SAIA service](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html). A list of currently available models and how to get an API key for SAIA is described on the website.
+GWDG also provides different models via an API. You can get API keys to use these open weights models via its [SAIA service](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html), the application for the API key is organised via the [KISSKI Webside](https://kisski.gwdg.de/en/leistungen/2-02-llm-service). A list of currently available models and how to get an API key for SAIA is described on the website.
 You will need to configure the API key and the models on first launch of opencode.
+1. Install OpenCode via `curl` [OpenCode Download](https://opencode.ai/)
+2. Create config file as `~/.config/opencode/opencode.json` and copy the following content:
+```
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "saia-gwdg": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://chat-ai.academiccloud.de/v1",
+        "apiKey": "YOUR_API_KEY_HERE"
+      },
+      "models": {
+        "qwen3-coder-30b-a3b-instruct": {},
+        "devstral-2-123b-instruct-2512": {},
+        "qwen3-235b-a22b": {},
+        "qwen3.5-122b-a10b": {},
+        "qwen3.5-35b-a3b": {},
+        "qwen3.5-397b-a17b": {},
+        "mistral-large-3-675b-instruct-2512": {},
+        "openai-gpt-oss-120b": {}
+      }
+    }
+  }
+}
+```
+Don't forget to insert your personal API key. The models may need to be updated if they're changed by the GWDG (see [model list here](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html#api-model-names).
+
+3. Run `opencode`.
+4. Check with `/connect` whether the `said-gwdg` service (last entry of Other, you have to scroll down) is selected. `OpenCode Zen` is also activated by default, providing some models with limited usage tokens. Run `/models` to switch the underlying model.
 
 ## Data Formats
 
