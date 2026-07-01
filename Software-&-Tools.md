@@ -103,6 +103,10 @@ You will need to configure the API key and the models on first launch of opencod
 ```
 Don't forget to insert your personal API key. The models may need to be updated if they're changed by the GWDG (see [model list here](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html#api-model-names).
 
+Alternate setup see here:
+  - [Install Instruction (manual)](https://gist.github.com/lufre1/71f2d9f1ac8d92db6dc6e866989bbc78)
+  - [Auto-install script (linux)](https://gist.github.com/lufre1/68aa4e0cc3ee5f60d158cd33b8520728)
+
 3. Run `opencode`.
 4. Check with `/connect` whether the `said-gwdg` service (last entry of Other, you have to scroll down) is selected. `OpenCode Zen` is also activated by default, providing some models with limited usage tokens. Run `/models` to switch the underlying model.
 
