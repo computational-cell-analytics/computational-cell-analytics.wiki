@@ -73,7 +73,7 @@ Remember to run `claude` always on a compute node with internet connection on th
 ### Open Source Coding Agents
 One of the most popular open source coding agents is [opencode](https://opencode.ai/) (use `curl` installation instructions provided on website). 
 To connect the agent to a provider that hosts models e.g. Anthropic, Google, OpenAI or GWDG, you will need an API key.
-GWDG also provides different models via an API. You can get API keys to use these open weights models via its [SAIA service](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html), the application for the API key is organised via the [KISSKI Webside](https://kisski.gwdg.de/en/leistungen/2-02-llm-service). A list of currently available models and how to get an API key for SAIA is described on the website.
+GWDG also provides different models via an API. You can get API keys to use these open weights models via its [SAIA service](https://docs.hpc.gwdg.de/services/ai-services/saia/index.html), the application for the API key is organised via the [KISSKI Webside](https://kisski.gwdg.de/en/leistungen/2-02-llm-service). SAIA-GWDG API keys only last for a certain amount of time, but they can be "regenerated" at the [saia-dashboard site](https://saia.gwdg.de/dashboard). A list of currently available models and how to get an API key for SAIA is described on the website.
 You will need to configure the API key and the models on first launch of opencode.
 1. Install OpenCode via `curl` [OpenCode Download](https://opencode.ai/)
 2. Create config file as `~/.config/opencode/opencode.json` and copy the following content:
